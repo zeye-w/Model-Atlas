@@ -87,7 +87,7 @@ export const models: ModelDefinition[] = [
     useCases: ["Regression", "Classification", "Neural network fundamentals"],
     tags: ["Neural Network", "Backpropagation", "Optimization"], executionMode: "live-training",
     paper: { name: "Learning representations by back-propagating errors", url: "https://doi.org/10.1038/323533a0", year: "1986" },
-    related: ["linear-regression", "cnn", "transformer"], color: "#988373", lab: { href: "/lab/mlp", title: "MLP laboratory", description: "Watch one training step move through a network of up to three hidden layers: weighted sums, activations, softmax, backpropagated errors and the update. Switch tanh, sigmoid and ReLU to see gradients vanish." }
+    related: ["linear-regression", "cnn", "transformer", "rbf-network", "rbf-svm"], color: "#988373", lab: { href: "/lab/mlp", title: "MLP laboratory", description: "Watch one training step move through a network of up to three hidden layers: weighted sums, activations, softmax, backpropagated errors and the update. Switch tanh, sigmoid and ReLU to see gradients vanish." }
   },
   {
     slug: "cnn", acronym: "CNN", name: "Convolutional Neural Network", chineseName: "卷积神经网络", family: "Deep Learning", paradigm: "Supervised / Self-supervised", level: "Intermediate",
@@ -219,8 +219,23 @@ export const models: ModelDefinition[] = [
     useCases: ["Function approximation", "Time-series prediction", "Surrogate models in engineering"],
     tags: ["Neural Network", "Kernel", "Least Squares"], executionMode: "live-training",
     paper: { name: "Multivariable Functional Interpolation and Adaptive Networks", url: "https://wpmedia.wolfram.com/sites/13/2018/02/02-3-5.pdf", year: "1988" },
-    related: ["mlp", "gradient-boosting", "linear-regression"], color: "#5f7a96",
+    related: ["mlp", "gradient-boosting", "linear-regression", "rbf-svm"], color: "#5f7a96",
     lab: { href: "/lab/regression?model=rbf-network", title: "Regression laboratory", description: "Train AdaBoost, Gradient Boosting, Random Forest, CatBoost and an RBF network on the same data, replay how each fit is built, and compare their errors." }
+  },
+  {
+    slug: "rbf-svm", acronym: "SVM", name: "Support Vector Machine (RBF)", chineseName: "径向基核支持向量机", family: "Classical ML", paradigm: "Supervised Learning · Kernel Classification", level: "Intermediate",
+    summary: "Learn a nonlinear maximum-margin boundary with a Gaussian radial basis kernel.",
+    overview: "An RBF support vector classifier learns a maximum-margin decision function from pairwise Gaussian similarities. Its soft-margin parameter C controls the cost of violations, while gamma controls the spatial reach of each training point. Sequential Minimal Optimization (SMO) solves the dual problem by updating pairs of Lagrange multipliers while preserving the equality constraint.",
+    architecture: ["Training samples and binary labels", "Gaussian RBF kernel matrix", "Soft-margin dual optimization", "SMO pair updates for Lagrange multipliers", "Support vectors and nonlinear decision function"],
+    latex: "K(\\mathbf{x},\\mathbf{z}) = \\exp\\left(-\\gamma\\lVert\\mathbf{x}-\\mathbf{z}\\rVert^2\\right), \\qquad f(\\mathbf{x}) = \\operatorname{sign}\\left(\\sum_i \\alpha_i y_i K(\\mathbf{x}_i,\\mathbf{x}) + b\\right)",
+    formulaDescription: "The Gaussian kernel measures similarity in the input space. Only samples with non-zero alpha become support vectors and contribute to the decision function. The lab solves the binary C-SVC dual with deterministic SMO updates.",
+    strengths: ["Flexible nonlinear decision boundaries", "Effective in moderate-dimensional feature spaces", "Only support vectors contribute to prediction"],
+    limitations: ["C and gamma require careful validation", "Kernel storage and training cost grow with sample count", "Decision functions are less directly interpretable than linear models"],
+    useCases: ["Nonlinear binary classification", "Small-to-medium scientific datasets", "Baseline comparison for engineered geophysical attributes"],
+    tags: ["Classification", "Kernel Trick", "Maximum Margin", "SMO"], executionMode: "live-training",
+    paper: { name: "Support-vector networks", url: "https://doi.org/10.1007/BF00994018", year: "1995" },
+    related: ["mlp", "rbf-network", "knn", "decision-tree"], color: "#bd6d4c",
+    lab: { href: "/lab/rbf-svm", title: "RBF-SVM laboratory", description: "Train a real kernel SVM with SMO, inspect support vectors and margins, compare linear and RBF kernels, and evaluate an independent test split." }
   }
 ];
 
