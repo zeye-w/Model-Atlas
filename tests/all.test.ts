@@ -8,3 +8,4 @@ import "./attention.test";
 import "./classify.test";
 import "./pinn.test";
 import "./rbf-svm.test";
+import "./model-structure.test";

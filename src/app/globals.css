@@ -543,3 +543,55 @@ input[type="range"] { width: 100%; accent-color: var(--accent-strong); cursor: p
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .network-svg { transform: none !important; }
 }
+
+/* ─── Model structure visualizations ─────────────────────────────────── */
+.model-card { min-height: 276px; }
+.model-card-structure { height: 78px; margin: 0 0 3px; overflow: hidden; }
+.model-card .model-structure-viewer { height: 100%; }
+.model-structure-viewer { display: grid; gap: 14px; min-width: 0; width: 100%; }
+.msv-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.msv-eyebrow { color: var(--text-tertiary); font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.msv-heading h3 { margin: 4px 0 5px; font-size: 17px; font-weight: 620; letter-spacing: -.01em; }
+.msv-heading p { max-width: 680px; color: var(--text-secondary); font-size: 13px; line-height: 1.55; }
+.msv-concept-tag { flex-shrink: 0; padding: 5px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-tertiary); font-size: 10px; white-space: nowrap; }
+.msv-canvas { position: relative; overflow: hidden; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(135deg, #fdfcf9 0%, #f8f6f0 100%); }
+.msv-svg { display: block; width: 100%; height: auto; max-height: 360px; }
+.msv-label { fill: #8c887f; font: 11px var(--font-sans); letter-spacing: .02em; }
+.msv-node-label { fill: #555951; font: 11px var(--font-sans); font-weight: 600; }
+.msv-node-sub { fill: #99948b; font: 9px var(--font-sans); }
+.msv-flow { animation: msv-flow 3.8s linear infinite; }
+.msv-dot { transform-box: fill-box; transform-origin: center; animation: msv-breathe 3.6s ease-in-out infinite alternate; }
+.msv-ring { transform-box: fill-box; transform-origin: center; animation: msv-ring 3.2s ease-out infinite; }
+.msv-neuron:nth-child(3n) { animation: msv-breathe 4.2s ease-in-out infinite alternate; }
+.msv-kernel-window { animation: msv-scan 3.4s ease-in-out infinite alternate; }
+@keyframes msv-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes msv-breathe { from { opacity: .68; } to { opacity: 1; } }
+@keyframes msv-ring { 0% { opacity: .6; transform: scale(.82); } 75%, 100% { opacity: 0; transform: scale(1.45); } }
+@keyframes msv-scan { from { transform: translate(-7px, -5px); } to { transform: translate(7px, 5px); } }
+.msv-step-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.msv-step-list button { display: flex; align-items: flex-start; gap: 9px; min-width: 0; padding: 10px 11px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-secondary); text-align: left; font: inherit; font-size: 12px; line-height: 1.45; cursor: pointer; transition: border-color .16s, background .16s, color .16s; }
+.msv-step-list button:hover { border-color: var(--border-strong); color: var(--text); }
+.msv-step-list button.is-selected { border-color: color-mix(in srgb, var(--msv-accent) 45%, var(--border)); background: color-mix(in srgb, var(--msv-accent) 7%, white); color: var(--text); }
+.msv-step-list button span { flex-shrink: 0; color: var(--text-tertiary); font: 10px var(--font-mono); padding-top: 1px; }
+.msv-stage-detail { display: grid; gap: 5px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-muted); }
+.msv-stage-detail > span { color: var(--text-tertiary); font: 10px var(--font-mono); letter-spacing: .1em; }
+.msv-stage-detail strong { color: var(--text); font-size: 13px; font-weight: 620; }
+.msv-stage-detail p { color: var(--text-secondary); font-size: 12.5px; line-height: 1.6; }
+.msv-fallback { padding: 20px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); color: var(--text-tertiary); font-size: 13px; }
+.msv-compact { display: block; height: 100%; }
+.msv-compact .msv-canvas { display: grid; align-items: center; height: 100%; padding: 0 3px; border: 0; border-radius: 0; background: transparent; }
+.msv-compact .msv-svg { width: 100%; height: 76px; max-height: 76px; }
+.msv-compact-label { position: absolute; right: 4px; bottom: 1px; color: #a39d91; font-size: 7px; font-weight: 700; letter-spacing: .12em; }
+.architecture-disclaimer { margin-top: 14px; color: var(--text-tertiary) !important; font-size: 12px !important; line-height: 1.55 !important; }
+
+@media (max-width: 640px) {
+  .model-card { min-height: 0; }
+  .model-card-structure { height: 72px; }
+  .msv-compact .msv-svg { height: 70px; max-height: 70px; }
+  .msv-heading { flex-direction: column; gap: 8px; }
+  .msv-step-list { grid-template-columns: 1fr; }
+  .msv-canvas { padding: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .msv-flow, .msv-dot, .msv-ring, .msv-neuron, .msv-kernel-window { animation: none !important; }
+}
