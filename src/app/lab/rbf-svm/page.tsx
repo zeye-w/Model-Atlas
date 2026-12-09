@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ModeBadge } from "@/components/ModelCard";
 import { RbfSvmLab } from "@/components/RbfSvmLab/RbfSvmLab";
-import "./rbf-svm.css";
+import "@/components/RbfSvmLab/rbf-svm.css";
 
 export const metadata: Metadata = {
   title: "RBF-SVM Laboratory",
