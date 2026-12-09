@@ -221,7 +221,7 @@ export const models: ModelDefinition[] = [
     paper: { name: "Multivariable Functional Interpolation and Adaptive Networks", url: "https://wpmedia.wolfram.com/sites/13/2018/02/02-3-5.pdf", year: "1988" },
     related: ["mlp", "gradient-boosting", "linear-regression", "rbf-svm"], color: "#5f7a96",
     lab: { href: "/lab/regression?model=rbf-network", title: "Regression laboratory", description: "Train AdaBoost, Gradient Boosting, Random Forest, CatBoost and an RBF network on the same data, replay how each fit is built, and compare their errors." }
-  }
+  },
   {
     slug: "rbf-svm", acronym: "SVM", name: "Support Vector Machine (RBF)", chineseName: "径向基核支持向量机", family: "Classical ML", paradigm: "Supervised Learning · Kernel Classification", level: "Intermediate",
     summary: "Learn a nonlinear maximum-margin boundary with a Gaussian radial basis kernel.",
