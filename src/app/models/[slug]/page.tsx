@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, CircleDashed, ExternalLink } from "lucide-react";
 import { getModel, models } from "@/content/models";
 import { ModeBadge } from "@/components/ModelCard";
+import { ModelStructureViewer } from "@/components/ModelStructureViewer";
 import { Formula } from "@/components/Formula";
 
 export function generateStaticParams() { return models.map((model)=>({slug:model.slug})); }
@@ -35,12 +36,12 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
       <div>
         <section id="architecture" className="detail-panel">
           <h2>How information moves</h2>
-          <div className="architecture-flow">{model.architecture.map((step,i)=><div key={step}><span className="architecture-step"><span>{i+1}</span>{step}</span>{i<model.architecture.length-1&&<ArrowRight className="architecture-arrow" size={14}/>}</div>)}</div>
-          <p>These stages summarize the model conceptually; the exact implementation varies by model variant and task.</p>
+          <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>
+          <p className="architecture-disclaimer">The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run.</p>
         </section>
         <section id="mathematics" className="detail-panel">
           <h2>Core formulation</h2>
-          <Formula className="formula-box" latex={model.latex} label={`${model.name} core formulation`}/>
+          <Formula className="formula-box" latex={model.latex} label={model.name + " core formulation"}/>
           <p>{model.formulaDescription}</p>
           <div id="playground" className="detail-action">
             <div><strong>{live ? "Run the equation, not just the animation." : "Interactive laboratory on the roadmap"}</strong><p>{live ? "Change real parameters and inspect the training loss." : "This model is documented; interactive computation has not shipped yet."}</p></div>
@@ -62,7 +63,7 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
           <h2>Further reading</h2>
           <a className="paper-link" href={model.paper.url} target="_blank" rel="noreferrer"><ExternalLink size={15}/><span><span>{model.paper.name}</span><small>{model.paper.year} · External source</small></span></a>
           <h3 style={{marginTop:24}}>Connected models</h3>
-          <div className="related-list">{model.related.map((id)=>{const related=getModel(id);return related?<Link key={id} href={`/models/${id}`}>{related.name} <ArrowUpRight size={13}/></Link>:null;})}</div>
+          <div className="related-list">{model.related.map((id)=>{const related=getModel(id);return related?<Link key={id} href={"/models/"+id}>{related.name} <ArrowUpRight size={13}/></Link>:null;})}</div>
         </section>
       </div>
     </div>
