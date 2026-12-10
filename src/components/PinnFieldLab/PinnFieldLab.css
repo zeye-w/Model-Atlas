@@ -5,6 +5,9 @@
 .pfl-eyebrow { color: var(--text-tertiary); font: 700 10px var(--font-mono); letter-spacing: .12em; }
 .pfl-intro h3 { margin: 5px 0 6px; font-size: 18px; }
 .pfl-intro p { max-width: 720px; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.pfl-equation { display: grid; gap: 3px; margin-top: 9px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.pfl-equation strong { color: var(--text); font: 550 12px var(--font-mono); }
+.pfl-equation span { color: var(--text-tertiary); font-size: 9.5px; }
 .pfl-live-tag { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; padding: 5px 9px; border: 1px solid #d9e3d3; border-radius: 999px; background: #f1f5ee; color: #56704c; font-size: 11px; font-weight: 600; }
 .pfl-live-tag i { width: 7px; height: 7px; border-radius: 50%; background: #6f8a63; box-shadow: 0 0 0 3px #dfe9d9; }
 .pfl-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }

@@ -182,6 +182,7 @@ export function PinnFieldLab() {
       <div><span className="pfl-eyebrow">LIVE SCIENTIFIC ML · 2D PINN</span>
         <h3>Learn a physical field, not just scattered points</h3>
         <p>A neural network approximates a 2D solution field. Train it against sparse observations, the Poisson equation at collocation points, and zero-valued Dirichlet boundaries. Heatmaps and residuals are recomputed from the current network.</p>
+        <div className="pfl-equation"><strong>∇²u + 2π² sin(πx) sin(πy) = 0</strong><span>u(x,y) = sin(πx) sin(πy) · u = 0 on ∂Ω</span></div>
       </div>
       <span className="pfl-live-tag"><i/> Live field solver</span>
     </header>
@@ -203,7 +204,7 @@ export function PinnFieldLab() {
       </div>
       <div className="pfl-map-legend"><span><i className="pfl-neg"/> Negative</span><span><i className="pfl-zero"/> Near zero</span><span><i className="pfl-pos"/> Positive</span>
         <small>White dots: PDE collocation points · dark dots: observation samples · outline: Dirichlet boundary.</small></div>
-      <p className="pfl-note">PDE residual is evaluated using exact network derivatives at every grid location. Collocation markers show where residual is explicitly penalised; values between them are diagnostic, not directly constrained.</p>
+      <p className="pfl-note">Grid residual RMS: <strong>{fmt(snapshot.residualRms, 5)}</strong> · collocation residual RMS: <strong>{fmt(snapshot.collocationResidualRms, 5)}</strong>. Residual is evaluated using exact network derivatives; only the marked collocation locations are directly penalised during training.</p>
     </section>
 
     <LayerTrace snapshot={snapshot}/>
