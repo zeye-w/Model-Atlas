@@ -49,7 +49,7 @@ test("resetting depth, width, activation and seed creates a new reproducible arc
   assert.equal(reset.activation, "relu");
   assert.equal(reset.layers, 2);
   assert.equal(reset.width, 4);
-  assert.equal(reset.phases.length, 10);
+  assert.equal(reset.phases.length, 11);
   assert.deepEqual(reset.net.W.map((layer) => [layer.length, layer[0].length]), [[4, 2], [4, 4], [2, 4]]);
   assert.equal(reset.updates, 0);
   assert.equal(reset.phase, 0);
