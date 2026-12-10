@@ -14,3 +14,4 @@ import "./cnn-live-view.test";
 import "./pinn-field2d.test";
 import "./pinn-wave3d.test";
 import "./seismic-acoustic2d.test";
+import "./i18n.test";

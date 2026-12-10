@@ -595,3 +595,39 @@ input[type="range"] { width: 100%; accent-color: var(--accent-strong); cursor: p
 @media (prefers-reduced-motion: reduce) {
   .msv-flow, .msv-dot, .msv-ring, .msv-neuron, .msv-kernel-window { animation: none !important; }
 }
+
+
+/* ─── Bilingual language control ─────────────────────────────────────── */
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-muted);
+}
+.language-switch button {
+  min-width: 36px;
+  min-height: 27px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .14s, color .14s, box-shadow .14s;
+}
+.language-switch button:hover { color: var(--text); }
+.language-switch button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.topbar-actions { display: flex; align-items: center; gap: 7px; }
+.language-switch-compact { padding: 2px; }
+.language-switch-compact button { min-width: 34px; min-height: 30px; }
