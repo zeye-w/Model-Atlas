@@ -8,11 +8,11 @@ import { ModelStructureViewer } from "@/components/ModelStructureViewer";
 import { MlpLiveStructure } from "@/components/MlpLiveStructure";
 import { CnnLiveStructure } from "@/components/CnnLiveStructure";
 import { AttentionLiveStructure } from "@/components/AttentionLiveStructure";
-import { PinnFieldLab } from "@/components/PinnFieldLab/PinnFieldLab";
+import { AcousticWaveLab } from "@/components/AcousticWaveLab/AcousticWaveLab";
 import "@/components/MlpLiveStructure.css";
 import "@/components/CnnLiveStructure.css";
 import "@/components/AttentionLiveStructure.css";
-import "@/components/PinnFieldLab/PinnFieldLab.css";
+import "@/components/AcousticWaveLab/AcousticWaveLab.css";
 import { Formula } from "@/components/Formula";
 
 export function generateStaticParams() { return models.map((model)=>({slug:model.slug})); }
@@ -51,7 +51,7 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
               : model.slug === "transformer"
                 ? <AttentionLiveStructure/>
                 : model.slug === "pinn"
-                  ? <PinnFieldLab/>
+                  ? <AcousticWaveLab/>
                   : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>}
           <p className="architecture-disclaimer">{model.slug === "mlp"
             ? "The MLP view uses the same forward-pass, backpropagation and SGD functions as the full laboratory. The seeded XOR data is synthetic; only the flow-dash motion is illustrative."
@@ -60,7 +60,7 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
               : model.slug === "transformer"
                 ? "The attention matrices are real forward-pass calculations, but the demonstration heads are hand-constructed or seeded random, not trained Transformer weights."
                 : model.slug === "pinn"
-                  ? "This 2D PINN solves a synthetic Poisson boundary-value problem with an analytic reference solution. Its PDE residual and Dirichlet boundary penalties are computed from the network's exact partial derivatives; the separate 1D oscillator experiment demonstrates initial conditions and inverse damping."
+                  ? "This laboratory includes a source-driven 2D acoustic-wave PINN checked against an independent FDTD reference, a 2D Poisson field experiment, and a 1D oscillator inverse problem. The acoustic example uses a homogeneous medium and a quadratic sponge layer, not a PML or field seismic data."
                   : "The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run."}</p>
         </section>
         <section id="mathematics" className="detail-panel">
