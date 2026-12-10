@@ -6,7 +6,11 @@ import { getModel, models } from "@/content/models";
 import { ModeBadge } from "@/components/ModelCard";
 import { ModelStructureViewer } from "@/components/ModelStructureViewer";
 import { MlpLiveStructure } from "@/components/MlpLiveStructure";
+import { CnnLiveStructure } from "@/components/CnnLiveStructure";
+import { AttentionLiveStructure } from "@/components/AttentionLiveStructure";
 import "@/components/MlpLiveStructure.css";
+import "@/components/CnnLiveStructure.css";
+import "@/components/AttentionLiveStructure.css";
 import { Formula } from "@/components/Formula";
 
 export function generateStaticParams() { return models.map((model)=>({slug:model.slug})); }
@@ -40,10 +44,18 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
           <h2>How information moves</h2>
           {model.slug === "mlp"
             ? <MlpLiveStructure/>
-            : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>}
+            : model.slug === "cnn"
+              ? <CnnLiveStructure/>
+              : model.slug === "transformer"
+                ? <AttentionLiveStructure/>
+                : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>}
           <p className="architecture-disclaimer">{model.slug === "mlp"
             ? "The MLP view uses the same forward-pass, backpropagation and SGD functions as the full laboratory. The seeded XOR data is synthetic; only the flow-dash motion is illustrative."
-            : "The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run."}</p>
+            : model.slug === "cnn"
+              ? "The CNN feature maps are computed from a seeded synthetic waveform and the current model weights. They are not field seismic traces."
+              : model.slug === "transformer"
+                ? "The attention matrices are real forward-pass calculations, but the demonstration heads are hand-constructed or seeded random, not trained Transformer weights."
+                : "The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run."}</p>
         </section>
         <section id="mathematics" className="detail-panel">
           <h2>Core formulation</h2>

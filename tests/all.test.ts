@@ -10,3 +10,4 @@ import "./pinn.test";
 import "./rbf-svm.test";
 import "./model-structure.test";
 import "./mlp-live.test";
+import "./cnn-live-view.test";
