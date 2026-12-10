@@ -17,15 +17,18 @@ function column(n: number, x: number, spread: number) {
   return Array.from({ length: n }, (_, i) => ({ x, y: mid + (i - (n - 1) / 2) * gap }));
 }
 
-function Edge({ from, to, weight, flow, flowColor, reverse, delay, run }: {
+function Edge({ from, to, weight, gradient, deltaWeight, flow, flowColor, reverse, delay, run }: {
   from: { x: number; y: number }; to: { x: number; y: number }; weight: number;
+  gradient: number; deltaWeight: number;
   flow: boolean; flowColor: string; reverse?: boolean; delay: number; run: string;
 }) {
   const width = Math.min(4.5, .5 + 2 * Math.abs(weight));
   const [a, b] = reverse ? [to, from] : [from, to];
   return <g>
     <line className="mlp-edge" x1={from.x} y1={from.y} x2={to.x} y2={to.y}
-      stroke={weight >= 0 ? POS : NEG} strokeOpacity={.18 + .42 * Math.min(1, Math.abs(weight))} style={{ strokeWidth: width }}/>
+      stroke={weight >= 0 ? POS : NEG} strokeOpacity={.18 + .42 * Math.min(1, Math.abs(weight))} style={{ strokeWidth: width }}>
+      <title>{"Weight: " + fmt(weight, 5) + " · Gradient: " + fmt(gradient, 5) + " · Update Δw: " + fmt(deltaWeight, 5)}</title>
+    </line>
     {flow && <line key={run} className="mlp-flow" x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={flowColor}
       pathLength={100} style={{ animationDelay: `${delay}ms` }}/>}
   </g>;
@@ -85,7 +88,8 @@ export function NetworkDiagram({ trace, phases, phase }: { trace: StepTrace; pha
 
     {net.W.map((Wl, l) => {
       const n = Wl.length * Wl[0].length, stagger = 520 / n;
-      return Wl.map((row, j) => row.map((w, i) => <Edge key={`${l}-${j}-${i}`} from={cols[l][i]} to={cols[l + 1][j]} weight={w} run={run}
+      return Wl.map((row, j) => row.map((w, i) => <Edge key={l + "-" + j + "-" + i} from={cols[l][i]} to={cols[l + 1][j]} weight={w}
+        gradient={trace.gradW[l][j][i]} deltaWeight={trace.after.W[l][j][i] - trace.before.W[l][j][i]} run={run}
         flow={flowLayer === l} reverse={backward} flowColor={backward ? GRAD : POS} delay={(j * row.length + i) * stagger}/>));
     })}
 

@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, CircleDashed, Extern
 import { getModel, models } from "@/content/models";
 import { ModeBadge } from "@/components/ModelCard";
 import { ModelStructureViewer } from "@/components/ModelStructureViewer";
+import { MlpLiveStructure } from "@/components/MlpLiveStructure";
+import "@/components/MlpLiveStructure.css";
 import { Formula } from "@/components/Formula";
 
 export function generateStaticParams() { return models.map((model)=>({slug:model.slug})); }
@@ -36,8 +38,12 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
       <div>
         <section id="architecture" className="detail-panel">
           <h2>How information moves</h2>
-          <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>
-          <p className="architecture-disclaimer">The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run.</p>
+          {model.slug === "mlp"
+            ? <MlpLiveStructure/>
+            : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>}
+          <p className="architecture-disclaimer">{model.slug === "mlp"
+            ? "The MLP view uses the same forward-pass, backpropagation and SGD functions as the full laboratory. The seeded XOR data is synthetic; only the flow-dash motion is illustrative."
+            : "The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run."}</p>
         </section>
         <section id="mathematics" className="detail-panel">
           <h2>Core formulation</h2>
