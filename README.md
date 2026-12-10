@@ -13,6 +13,7 @@ Model Atlas is a public, research-oriented learning platform. It connects model 
   - **MLP** — one SGD step animated phase by phase (forward pass, backpropagation, update)
   - **CNN** — convolution explorer and a Web Worker training bench
   - **Regression** — AdaBoost, Gradient Boosting, Random Forest, CatBoost-style boosting and an RBF network on the same data, replayable round by round and compared side by side
+  - **Seismic modelling & inversion** — heterogeneous 2D acoustic FDTD, multi-shot gathers and a discrete adjoint-state velocity update
 - Every lab states its execution mode and what it simplifies; numerical code is covered by tests (finite-difference gradient checks, algorithm invariants)
 
 Remaining models are marked as planned; no animation is presented as real training.

@@ -15,6 +15,13 @@ export default function LabIndexPage() {
         {lab.models.length > 1 && <div className="tag-row">{lab.models.map((m) => <span className="tag" key={m.slug}>{m.name}</span>)}</div>}
         <Link href={lab.href} className="button-primary">Open {lab.title} <ArrowRight size={16}/></Link>
       </div>)}
+      <div className="lab-list-card">
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",width:"100%"}}><span className="lab-icon"><FlaskConical size={19} strokeWidth={1.7}/></span><ModeBadge mode="live-computation"/></div>
+        <h2>2D Seismic Modelling &amp; Inversion</h2>
+        <p>Build heterogeneous acoustic wavefields, inspect multi-shot seismic gathers and recover a velocity model with a discrete adjoint-state gradient.</p>
+        <div className="tag-row"><span className="tag">FDTD</span><span className="tag">Shot gathers</span><span className="tag">Adjoint inversion</span></div>
+        <Link href="/lab/seismic-inversion" className="button-primary">Open seismic inversion lab <ArrowRight size={16}/></Link>
+      </div>
       {plannedLabs.length > 0 && <div className="lab-list-card lab-roadmap"><h2>Coming next</h2>
         <ul>{plannedLabs.map((model)=><li key={model.slug}><strong>{model.name}</strong><span>{model.labPlan}</span></li>)}</ul>
       </div>}
