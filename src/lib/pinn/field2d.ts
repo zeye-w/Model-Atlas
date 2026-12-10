@@ -123,11 +123,11 @@ export function backward2D(net: Net, gu: number, guxx: number, guyy: number, g: 
       const h = ws.a[l + 1], zX = ws.zX[l], zY = ws.zY[l], zXX = ws.zXX[l], zYY = ws.zYY[l];
       for (let j = 0; j < fo; j++) {
         const hj = h[j], s = 1 - hj * hj, dx = zX[j], dy = zY[j];
-        const a0 = gz[j], axx = gzXX[j], ayy = gzYY[j];
+        const a0 = gz[j], ax = gzX[j], ay = gzY[j], axx = gzXX[j], ayy = gzYY[j];
         gzXX[j] = axx * s; gzYY[j] = ayy * s;
-        gzX[j] = -4 * axx * hj * s * dx;
-        gzY[j] = -4 * ayy * hj * s * dy;
-        gz[j] = a0 * s
+        gzX[j] = ax * s - 4 * axx * hj * s * dx;
+        gzY[j] = ay * s - 4 * ayy * hj * s * dy;
+        gz[j] = a0 * s - 2 * ax * hj * s * dx - 2 * ay * hj * s * dy
           - axx * (2 * hj * s * zXX[j] + 2 * s * (1 - 3 * hj * hj) * dx * dx)
           - ayy * (2 * hj * s * zYY[j] + 2 * s * (1 - 3 * hj * hj) * dy * dy);
       }

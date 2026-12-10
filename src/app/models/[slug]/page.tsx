@@ -52,7 +52,7 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
                 ? <AttentionLiveStructure/>
                 : model.slug === "pinn"
                   ? <PinnFieldLab/>
-                  : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>
+                  : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>}
           <p className="architecture-disclaimer">{model.slug === "mlp"
             ? "The MLP view uses the same forward-pass, backpropagation and SGD functions as the full laboratory. The seeded XOR data is synthetic; only the flow-dash motion is illustrative."
             : model.slug === "cnn"
