@@ -1,0 +1,93 @@
+/* Live MLP structure viewer on the model detail page. */
+.mls-shell { display: grid; gap: 12px; min-width: 0; }
+.mls-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.mls-intro > div { min-width: 0; }
+.mls-eyebrow { color: var(--text-tertiary); font: 700 10px var(--font-mono); letter-spacing: .12em; }
+.mls-intro h3 { margin: 5px 0 6px; font-size: 18px; }
+.mls-intro p { max-width: 680px; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+.mls-live-tag { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; padding: 5px 9px; border: 1px solid #d9e3d3; border-radius: 999px; background: #f1f5ee; color: #56704c; font-size: 11px; font-weight: 600; }
+.mls-live-tag i { width: 7px; height: 7px; border-radius: 50%; background: #6f8a63; box-shadow: 0 0 0 3px #dfe9d9; }
+.mls-stage { display: grid; gap: 12px; min-width: 0; padding: 15px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(135deg, #fdfcf9 0%, #f7f5ef 100%); }
+.mls-stage-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.mls-stage-top h4 { margin-top: 3px; font-size: 14px; }
+.mls-direction { color: var(--accent-text); font: 700 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.mls-direction.dir-backward { color: var(--sage-text); }
+.mls-direction.dir-update { color: #9a7641; }
+.mls-phase-count { padding-top: 2px; color: var(--text-tertiary); font: 10px var(--font-mono); white-space: nowrap; }
+.mls-phase-track { display: flex; gap: 5px; min-width: 0; padding: 2px 1px 7px; overflow-x: auto; scrollbar-width: thin; }
+.mls-phase-track button { display: grid; gap: 2px; flex: 0 0 auto; min-width: 58px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-tertiary); text-align: left; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.mls-phase-track button span { font: 10px var(--font-mono); opacity: .75; }
+.mls-phase-track button small { font-size: 10px; line-height: 1.25; white-space: nowrap; }
+.mls-phase-track button.is-complete { border-color: #dce5d6; background: #f5f7f2; color: var(--sage-text); }
+.mls-phase-track button.is-current { border-color: #d7a28d; background: #fbf0e9; color: #994b30; box-shadow: 0 0 0 1px #f2ddd2 inset; }
+.mls-diagram { min-width: 0; padding: 5px 0 0; overflow: hidden; }
+.mls-diagram .mlp-diagram { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+.mls-diagram .mlp-col-label { fill: var(--text-tertiary); font-size: 12.5px; font-weight: 500; }
+.mls-diagram .mlp-node-value { fill: var(--text); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.mls-diagram .mlp-node-name { fill: var(--text-tertiary); font-weight: 500; }
+.mls-diagram .mlp-node-sub { fill: var(--text-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.mls-diagram .mlp-target { fill: var(--accent-text); font-weight: 600; }
+.mls-diagram .mlp-badge { font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.mls-diagram .mlp-node-fill { transition: fill .5s, fill-opacity .5s; }
+.mls-diagram .mlp-node-ring { fill: none; stroke: var(--accent); stroke-width: 1.2; opacity: 0; transition: opacity .3s; }
+.mls-diagram .mlp-node.is-active .mlp-node-ring { opacity: .55; animation: mls-ring 1.6s ease-in-out infinite; }
+.mls-diagram.dir-backward .mlp-node.is-active .mlp-node-ring { stroke: var(--sage); }
+.mls-diagram .mlp-edge { stroke-linecap: round; transition: stroke-width .9s var(--ease), stroke-opacity .9s var(--ease), stroke .9s; }
+.mls-diagram .mlp-flow { stroke-width: 2.6; stroke-linecap: round; fill: none; stroke-dasharray: 9 120; stroke-dashoffset: 9; animation: mls-flow 1.25s cubic-bezier(.45, 0, .55, 1) infinite; }
+.mls-diagram .mlp-prob-bar { transform-box: fill-box; transform-origin: left center; animation: mls-grow .7s var(--ease) both; }
+@keyframes mls-flow { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -100; } }
+@keyframes mls-ring { 0%, 100% { opacity: .35; } 50% { opacity: .85; } }
+@keyframes mls-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.mls-legend { display: flex; flex-wrap: wrap; gap: 6px 13px; color: var(--text-tertiary); font-size: 11px; }
+.mls-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mls-legend i { width: 13px; height: 3px; border-radius: 2px; }
+.mls-positive { background: #c96442; }
+.mls-negative { background: #5f7a96; }
+.mls-gradient { background: #6f8a63; }
+.mls-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.mls-transport .btn { min-height: 34px; font-size: 12px; }
+.mls-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mls-readout { display: grid; gap: 3px; min-width: 0; padding: 11px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.mls-readout span { color: var(--text-tertiary); font-size: 10px; }
+.mls-readout strong { overflow-wrap: anywhere; color: var(--text); font: 600 14px var(--font-mono); font-variant-numeric: tabular-nums; }
+.mls-readout small { color: var(--text-tertiary); font-size: 10px; }
+.mls-metrics { display: grid; gap: 9px; padding: 13px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.mls-metrics-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.mls-metrics-heading h4 { font-size: 13px; }
+.mls-metrics-heading p { margin-top: 3px; color: var(--text-tertiary); font-size: 11px; }
+.mls-metrics-heading > span { flex-shrink: 0; color: var(--text-tertiary); font-size: 10px; }
+.mls-table-wrap { overflow-x: auto; }
+.mls-metrics table { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+.mls-metrics th, .mls-metrics td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+.mls-metrics thead th { color: var(--text-tertiary); font-weight: 500; }
+.mls-metrics th:first-child, .mls-metrics td:first-child { text-align: left; }
+.mls-metrics tbody th { color: var(--text-secondary); font-weight: 550; }
+.mls-metrics tbody td { color: var(--text); font-family: var(--font-mono); }
+.mls-update-note { color: var(--text-tertiary); font-size: 10.5px; line-height: 1.5; }
+.mls-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mls-control { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 11px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.mls-control > span, .mls-control > label { color: var(--text-secondary); font-size: 11px; font-weight: 550; }
+.mls-control select { width: 100%; min-height: 34px; padding: 5px 8px; border: 1px solid var(--border-strong); border-radius: 7px; background: #fff; font-size: 12px; }
+.mls-control small { color: var(--text-tertiary); font-size: 10px; line-height: 1.4; }
+.mls-control output { float: right; color: var(--text); font-family: var(--font-mono); }
+.mls-control input[type="range"] { width: 100%; accent-color: var(--accent); }
+.mls-segmented { display: flex; gap: 3px; padding: 3px; border-radius: 8px; background: var(--surface-muted); }
+.mls-segmented button { flex: 1; min-height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); font-size: 11px; }
+.mls-segmented button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: var(--shadow-sm), 0 0 0 1px var(--border); }
+.mls-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--text-tertiary); font-size: 10.5px; }
+.mls-footer .text-link { font-size: 12px; }
+.mls-disclaimer { color: var(--text-tertiary) !important; font-size: 11px !important; line-height: 1.5 !important; }
+@media (max-width: 640px) {
+  .mls-intro { flex-direction: column; }
+  .mls-stage { padding: 11px; }
+  .mls-readouts, .mls-controls { grid-template-columns: 1fr 1fr; }
+  .mls-diagram .mlp-node-value { font-size: 16px; }
+  .mls-diagram .mlp-node-sub { font-size: 13px; }
+  .mls-diagram .mlp-col-label { font-size: 16px; }
+  .mls-diagram .mlp-badge { font-size: 13px; }
+  .mls-metrics-heading { flex-direction: column; }
+  .mls-metrics th, .mls-metrics td { padding: 7px 4px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mls-diagram .mlp-flow, .mls-diagram .mlp-node.is-active .mlp-node-ring, .mls-diagram .mlp-prob-bar { animation: none !important; }
+}
