@@ -8,9 +8,11 @@ import { ModelStructureViewer } from "@/components/ModelStructureViewer";
 import { MlpLiveStructure } from "@/components/MlpLiveStructure";
 import { CnnLiveStructure } from "@/components/CnnLiveStructure";
 import { AttentionLiveStructure } from "@/components/AttentionLiveStructure";
+import { PinnFieldLab } from "@/components/PinnFieldLab/PinnFieldLab";
 import "@/components/MlpLiveStructure.css";
 import "@/components/CnnLiveStructure.css";
 import "@/components/AttentionLiveStructure.css";
+import "@/components/PinnFieldLab/PinnFieldLab.css";
 import { Formula } from "@/components/Formula";
 
 export function generateStaticParams() { return models.map((model)=>({slug:model.slug})); }
@@ -48,14 +50,18 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
               ? <CnnLiveStructure/>
               : model.slug === "transformer"
                 ? <AttentionLiveStructure/>
-                : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>}
+                : model.slug === "pinn"
+                  ? <PinnFieldLab/>
+                  : <ModelStructureViewer slug={model.slug} name={model.name} color={model.color} architecture={model.architecture}/>
           <p className="architecture-disclaimer">{model.slug === "mlp"
             ? "The MLP view uses the same forward-pass, backpropagation and SGD functions as the full laboratory. The seeded XOR data is synthetic; only the flow-dash motion is illustrative."
             : model.slug === "cnn"
               ? "The CNN feature maps are computed from a seeded synthetic waveform and the current model weights. They are not field seismic traces."
               : model.slug === "transformer"
                 ? "The attention matrices are real forward-pass calculations, but the demonstration heads are hand-constructed or seeded random, not trained Transformer weights."
-                : "The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run."}</p>
+                : model.slug === "pinn"
+                  ? "This 2D PINN solves a synthetic Poisson boundary-value problem with an analytic reference solution. Its PDE residual and Dirichlet boundary penalties are computed from the network's exact partial derivatives; the separate 1D oscillator experiment demonstrates initial conditions and inverse damping."
+                  : "The diagram is a conceptual view of the algorithm’s structure and information flow. It is not a live trace of learned weights or a particular training run."}</p>
         </section>
         <section id="mathematics" className="detail-panel">
           <h2>Core formulation</h2>
