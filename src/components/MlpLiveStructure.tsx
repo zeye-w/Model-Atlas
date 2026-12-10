@@ -10,7 +10,6 @@ import {
   type MlpLiveConfig,
 } from "@/lib/mlp-live";
 import { NetworkDiagram, fmt } from "@/components/MlpLab/NetworkDiagram";
-import "./MlpLiveStructure.css";
 
 const activationOptions: { value: Activation; label: string }[] = [
   { value: "tanh", label: "Tanh" },

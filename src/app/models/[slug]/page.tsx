@@ -6,6 +6,7 @@ import { getModel, models } from "@/content/models";
 import { ModeBadge } from "@/components/ModelCard";
 import { ModelStructureViewer } from "@/components/ModelStructureViewer";
 import { MlpLiveStructure } from "@/components/MlpLiveStructure";
+import "@/components/MlpLiveStructure.css";
 import { Formula } from "@/components/Formula";
 
 export function generateStaticParams() { return models.map((model)=>({slug:model.slug})); }
