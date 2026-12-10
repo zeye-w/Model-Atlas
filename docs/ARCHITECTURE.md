@@ -5,6 +5,7 @@
 - Next.js App Router, TypeScript, React and CSS design tokens.
 - A typed model registry drives cards, details, references and relationships.
 - Heavy interactive code is route-scoped to the relevant laboratory.
+- Geophysical numerical solvers live in framework-independent modules under src/lib/seismic and are validated with finite-difference gradient checks.
 - Numerical code is framework-independent and covered by Node tests.
 - No server-side training or user data collection in Phase 1.
 - Iterative training runs in a module Web Worker (`src/lib/cnn/training.worker.ts`).
