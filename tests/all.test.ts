@@ -12,3 +12,4 @@ import "./model-structure.test";
 import "./mlp-live.test";
 import "./cnn-live-view.test";
 import "./pinn-field2d.test";
+import "./pinn-wave3d.test";
