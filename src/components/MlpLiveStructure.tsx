@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useReducer, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
@@ -66,7 +68,7 @@ export function MlpLiveStructure() {
     };
   });
 
-  return <div className="mls-shell">
+  return <LocalizedContent><div className="mls-shell">
     <header className="mls-intro">
       <div>
         <span className="mls-eyebrow">LIVE COMPUTATION · MLP</span>
@@ -202,5 +204,5 @@ export function MlpLiveStructure() {
       <Link href="/lab/mlp" className="text-link">Open full MLP laboratory <ChevronRight size={14}/></Link>
     </footer>
     <p className="mls-disclaimer">This experiment uses a deterministic synthetic XOR dataset, not field or production data. Numerical values are computed in-browser; only the motion of the flow dashes is illustrative.</p>
-  </div>;
+  </div></LocalizedContent>;
 }
