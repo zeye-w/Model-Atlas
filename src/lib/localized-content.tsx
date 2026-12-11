@@ -1008,6 +1008,7 @@ export const localizedTextZh: Record<string, string> = {
   "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise. The step favours trees; the smooth wave favours radial basis functions.": "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise。阶跃部分更有利于树模型，而平滑波形更适合径向基函数。",
   "class": "类别",
   "Softmax": "Softmax",
+  "STAGE": "阶段",
 
 
   "leaves": "个叶节点",
