@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useState, type ReactNode } from "react";
 import { Explorer } from "./Explorer";
 import { Training } from "./Training";
@@ -27,7 +29,7 @@ export function CnnLab({ theoryFormulas }: { theoryFormulas: ReactNode[] }) {
     if (workspace === 1) visitTraining(true);
     document.getElementById("cnn-tab-" + workspace)?.focus();
   }
-  return <div className="cnn-lab">
+  return <LocalizedContent><div className="cnn-lab">
     <div className="cnn-tabs" role="tablist" aria-label="CNN workspaces">
       {tabs.map((name, i) => <button key={name} id={"cnn-tab-" + i} role="tab" aria-selected={active === i}
         aria-controls={"cnn-panel-" + i} tabIndex={active === i ? 0 : -1} onClick={() => open(i)}
@@ -39,5 +41,5 @@ export function CnnLab({ theoryFormulas }: { theoryFormulas: ReactNode[] }) {
     <div id="cnn-panel-0" role="tabpanel" aria-labelledby="cnn-tab-0" hidden={active !== 0}><Explorer exportJson={exportJson}/></div>
     <div id="cnn-panel-1" role="tabpanel" aria-labelledby="cnn-tab-1" hidden={active !== 1}>{visitedTraining && <Training exportJson={exportJson} active={active === 1}/>}</div>
     <div id="cnn-panel-2" role="tabpanel" aria-labelledby="cnn-tab-2" hidden={active !== 2}><Theory open={open} formulas={theoryFormulas}/></div>
-  </div>;
+  </div></LocalizedContent>;
 }
