@@ -1107,6 +1107,12 @@ export const localizedTextZh: Record<string, string> = {
   "The soft-margin dual objective balances margin width against violations through the penalty C.": "软间隔对偶目标函数通过惩罚参数 C 平衡间隔宽度与约束违背。",
   "Sequential Minimal Optimization updates pairs of Lagrange multipliers while preserving the equality constraint.": "序列最小优化算法在保持等式约束的同时，成对更新拉格朗日乘子。",
   "Only support vectors contribute to the final decision function and nonlinear boundary.": "只有支持向量参与最终决策函数和非线性决策边界的构建。",
+
+  "A sequence of feature tests recursively partitions the feature space until a leaf produces a prediction.": "一系列特征测试会递归地划分特征空间，直到叶节点输出预测结果。",
+  "Weak learners are fitted in sequence; misclassified samples receive more weight and learner votes are confidence-weighted.": "多个弱学习器依次拟合；被错误分类的样本会获得更高权重，最终根据学习器置信度进行加权投票。",
+  "Each new tree fits the current loss gradient, and its scaled prediction is added to the ensemble.": "每棵新树都拟合当前损失梯度，其经过缩放的预测结果随后加入集成模型。",
+  "Many trees are trained on bootstrap samples with randomized feature subsets; their predictions are aggregated.": "多棵树分别在 Bootstrap 样本和随机特征子集上训练，最后汇总各树的预测结果。",
+  "A Gaussian kernel measures pairwise similarity; SMO finds support vectors that define a nonlinear maximum-margin boundary.": "高斯核函数用于衡量样本对之间的相似度；SMO 则寻找支持向量，以确定非线性最大间隔决策边界。",
 };
 
 const localizedProps = new Set([
