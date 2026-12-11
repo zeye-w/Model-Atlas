@@ -6,6 +6,7 @@ import { mlpPhaseText } from "../src/content/mlp-phases";
 import { models } from "../src/content/models";
 import { pinnFormulas } from "../src/content/pinn-formulas";
 import { phases } from "../src/lib/attention";
+import { modelStructureSpecs } from "../src/lib/model-structure";
 import { localizedTextZh, translateLabText } from "../src/lib/localized-content";
 
 testCase("shared lab dictionary contains substantial bilingual UI coverage", () => {
@@ -47,6 +48,14 @@ testCase("every attention animation explanation and phase title has a Chinese tr
   }
   for (const phase of phases) {
     assert.ok(localizedTextZh[phase.title], "missing attention phase title: " + phase.id);
+  }
+});
+
+testCase("conceptual model structure maps have Chinese translations", () => {
+  for (const [slug, spec] of Object.entries(modelStructureSpecs)) {
+    for (const value of [spec.eyebrow, spec.summary, ...spec.stageDetails]) {
+      assert.ok(localizedTextZh[value], "missing structure-map translation for " + slug + ": " + value);
+    }
   }
 });
 
