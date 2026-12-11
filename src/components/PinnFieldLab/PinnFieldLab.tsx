@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Pause, Play, RotateCcw, StepForward } from "lucide-react";
@@ -26,7 +28,7 @@ function Heatmap({ title, subtitle, values, range, points, pointKind, boundary =
   pointKind?: "observation" | "collocation"; boundary?: boolean;
 }) {
   const cell = 300 / FIELD_GRID_SIZE;
-  return <figure className="pfl-heatmap">
+  return <LocalizedContent><figure className="pfl-heatmap">
     <figcaption><strong>{title}</strong><span>{subtitle}</span></figcaption>
     <svg viewBox="0 0 300 300" role="img" aria-label={title + " heatmap"}>
       {values.map((value, index) => {
@@ -41,13 +43,13 @@ function Heatmap({ title, subtitle, values, range, points, pointKind, boundary =
         fillOpacity={pointKind === "collocation" ? .7 : 1}/>)}
     </svg>
     <div className="pfl-axis"><span>y = 1</span><span>x: 0 → 1</span><span>y = 0</span></div>
-  </figure>;
+  </figure></LocalizedContent>;
 }
 
 function LayerTrace({ snapshot }: { snapshot: PinnFieldSnapshot }) {
   const { layerSizes, trace, parameterCount } = snapshot.network;
   const residual = trace.uxx + trace.uyy + 2 * Math.PI * Math.PI;
-  return <section className="pfl-panel">
+  return <LocalizedContent><section className="pfl-panel">
     <div className="pfl-panel-heading">
       <div><h4>Inside the neural field</h4><p>Actual neuron activations at (x, y) = (0.50, 0.50), from the current trained PINN.</p></div>
       <span>{parameterCount.toLocaleString("en")} parameters</span>
@@ -78,7 +80,7 @@ function LayerTrace({ snapshot }: { snapshot: PinnFieldSnapshot }) {
       </div>)}
     </div>
     <p className="pfl-note">Derivative channels are propagated analytically through the tanh layers. The PDE residual is evaluated at the domain centre, not approximated from neighbouring grid cells.</p>
-  </section>;
+  </section></LocalizedContent>;
 }
 
 function BoundaryPanel({ snapshot }: { snapshot: PinnFieldSnapshot }) {
@@ -87,7 +89,7 @@ function BoundaryPanel({ snapshot }: { snapshot: PinnFieldSnapshot }) {
     ["Bottom · y = 0", "bottom"], ["Top · y = 1", "top"],
   ];
   const maxAbs = Math.max(...Object.values(snapshot.boundaryByEdge).map((item) => item.maxAbs));
-  return <section className="pfl-panel">
+  return <LocalizedContent><section className="pfl-panel">
     <div className="pfl-panel-heading">
       <div><h4>Dirichlet boundary conditions</h4><p>u = 0 on all four edges of the unit square.</p></div>
       <span>{snapshot.boundary.length} boundary samples</span>
@@ -96,7 +98,7 @@ function BoundaryPanel({ snapshot }: { snapshot: PinnFieldSnapshot }) {
       <span>{label}</span><strong>{fmt(snapshot.boundaryByEdge[edge].rms, 5)}</strong><small>RMS boundary violation</small>
     </div>)}</div>
     <p className="pfl-note">Overall boundary RMS: <strong>{fmt(snapshot.boundaryRms, 5)}</strong> · maximum absolute boundary value: <strong>{fmt(maxAbs, 5)}</strong>.</p>
-  </section>;
+  </section></LocalizedContent>;
 }
 
 function LossHistory({ snapshot }: { snapshot: PinnFieldSnapshot }) {
@@ -111,7 +113,7 @@ function LossHistory({ snapshot }: { snapshot: PinnFieldSnapshot }) {
   const low = Math.min(-8, Math.floor(Math.min(...logs))), high = Math.max(0, Math.ceil(Math.max(...logs)));
   const x = (step: number) => 12 + step / DEFAULT_FIELD_STEPS * 616;
   const y = (value: number) => 104 - (Math.log10(Math.max(value, 1e-9)) - low) / Math.max(1, high - low) * 88;
-  return <section className="pfl-panel">
+  return <LocalizedContent><section className="pfl-panel">
     <div className="pfl-panel-heading"><div><h4>Training objective</h4><p>Log scale · each point averages 25 optimizer steps.</p></div><span>Step {snapshot.step.toLocaleString("en")}</span></div>
     <svg className="pfl-loss-chart" viewBox="0 0 640 128" role="img" aria-label="PINN data, PDE and boundary loss history">
       {Array.from({ length: Math.min(6, high - low + 1) }, (_, index) => {
@@ -128,11 +130,11 @@ function LossHistory({ snapshot }: { snapshot: PinnFieldSnapshot }) {
       <div><span>Weighted boundary loss</span><strong>{fmt(snapshot.losses.pinn.boundary, 6)}</strong></div>
       <div><span>Total PINN loss</span><strong>{fmt(snapshot.losses.pinn.total, 6)}</strong></div>
     </div>
-  </section>;
+  </section></LocalizedContent>;
 }
 
 function Metric({ label, value, hint }: { label: string; value: string; hint: string }) {
-  return <div className="pfl-metric"><span>{label}</span><strong>{value}</strong><small>{hint}</small></div>;
+  return <LocalizedContent><div className="pfl-metric"><span>{label}</span><strong>{value}</strong><small>{hint}</small></div></LocalizedContent>;
 }
 
 export function PinnFieldLab() {
@@ -177,7 +179,7 @@ export function PinnFieldLab() {
   const errorField = snapshot.pinn.map((value, index) => value - snapshot.exact[index]);
   const progress = snapshot.step / DEFAULT_FIELD_STEPS;
 
-  return <div className="pfl-shell">
+  return <LocalizedContent><div className="pfl-shell">
     <header className="pfl-intro">
       <div><span className="pfl-eyebrow">LIVE SCIENTIFIC ML · 2D PINN</span>
         <h3>Learn a physical field, not just scattered points</h3>
@@ -240,5 +242,5 @@ export function PinnFieldLab() {
       <Link className="pfl-link" href="/lab/pinn">Open 1D oscillator & inverse-problem lab <ArrowRight size={14}/></Link>
     </div>
     <p className="pfl-disclaimer">This is a synthetic 2D Poisson boundary-value problem with a known analytic solution, not a geophysical production dataset. It demonstrates PDE residual collocation and Dirichlet boundary penalties. Initial conditions are demonstrated separately in the 1D damped-oscillator experiment.</p>
-  </div>;
+  </div></LocalizedContent>;
 }
