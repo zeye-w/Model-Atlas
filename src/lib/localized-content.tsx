@@ -1007,6 +1007,8 @@ export const localizedTextZh: Record<string, string> = {
   "The residual is evaluated using exact network derivatives; only the marked collocation locations are directly penalised during training.": "残差使用网络的精确导数计算；训练时仅在标记的配置点位置直接施加惩罚。",
   "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise. The step favours trees; the smooth wave favours radial basis functions.": "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise。阶跃部分更有利于树模型，而平滑波形更适合径向基函数。",
   "class": "类别",
+  "Softmax": "Softmax",
+
 };
 
 const localizedProps = new Set([
