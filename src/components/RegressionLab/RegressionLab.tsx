@@ -231,7 +231,7 @@ function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; r
       <text x={PW - PAD.r} y={PAD.t + 4} textAnchor="end" className="reg-caption">
         {algo === "adaboost" ? `largest weight ${fmt(vMax, 4)} (uniform = ${fmt(1 / xs.length, 4)})` : `${v.filter((c) => c === 0).length} points left out of this tree (out-of-bag)`}
       </text>
-    </svg>;
+    </svg></LocalizedContent>;
   }
 
   if (algo === "rbf-network") {
@@ -239,12 +239,12 @@ function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; r
     const lo = Math.min(0, ...all), hi = Math.max(0, ...all), pad = (hi - lo) * .1 || 1;
     const { x, y } = scales(lo - pad, hi + pad, h);
     const units = stage.parts.length;
-    return <svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={`${units} Gaussian units scaled by their weights`}>
+    return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={`${units} Gaussian units scaled by their weights`}>
       <Axes yMin={lo - pad} yMax={hi + pad} h={h} ticks={3}/>
       <line x1={PAD.l} x2={PW - PAD.r} y1={y(0)} y2={y(0)} stroke="#d8d3c7"/>
       {stage.parts.map((part, j) => <path key={j} d={path(data.grid, part, x, y)} fill="none" stroke={j % 2 ? SLATE : ACCENT} strokeWidth={1.6} strokeOpacity={.85}/>)}
       {Array.from({ length: units }, (_, j) => (j + .5) / units).map((c, j) => <line key={j} x1={x(c)} x2={x(c)} y1={h - PAD.b} y2={h - PAD.b + 6} stroke={INK}/>)}
-    </svg>;
+    </svg></LocalizedContent>;
   }
 
   // Boosting: residuals before this round and the tree fitted to them (undo the learning rate).
@@ -253,7 +253,7 @@ function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; r
   const tree = stage.parts[0].map((v) => v / lr);
   const lim = Math.max(.3, ...residuals.map(Math.abs), ...tree.map(Math.abs)) * 1.1;
   const { x, y } = scales(-lim, lim, h);
-  return <svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label="Residuals before this round and the tree fitted to them">
+  return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label="Residuals before this round and the tree fitted to them">
     <Axes yMin={-lim} yMax={lim} h={h} ticks={4}/>
     <line x1={PAD.l} x2={PW - PAD.r} y1={y(0)} y2={y(0)} stroke="#cfc8ba"/>
     {xs.map((px, i) => <line key={`s${i}`} x1={x(px)} x2={x(px)} y1={y(0)} y2={y(residuals[i])} stroke={MUTED} strokeOpacity={.5}/>)}
