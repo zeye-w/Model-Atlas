@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -14,12 +16,12 @@ import {
 } from "@/lib/attention";
 
 function Vector({ label, values }: { label: string; values: number[] }) {
-  return <div className="alv-vector">
+  return <LocalizedContent><div className="alv-vector">
     <span>{label}</span>
     <div>{values.map((value, index) => <i key={index} style={{ height: Math.max(3, Math.abs(value) * 42) + "px" }}>
       <small>{value.toFixed(2)}</small>
     </i>)}</div>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function TokenArcs({ tokens, weights, query, onSelect }: {
@@ -32,7 +34,7 @@ function TokenArcs({ tokens, weights, query, onSelect }: {
   const step = width / tokens.length;
   const cx = (index: number) => step * (index + 0.5);
   const base = 112;
-  return <div className="alv-arcs">
+  return <LocalizedContent><div className="alv-arcs">
     <svg viewBox="0 0 700 130" aria-hidden="true">
       {weights.map((weight, index) => {
         if (weight < 0.005) return null;
@@ -52,7 +54,7 @@ function TokenArcs({ tokens, weights, query, onSelect }: {
         <span>{token}</span><small>{weights[index].toFixed(2)}</small>
       </button>)}
     </div>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function AttentionMatrix({ tokens, scores, weights, selectedQuery }: {
@@ -61,7 +63,7 @@ function AttentionMatrix({ tokens, scores, weights, selectedQuery }: {
   weights: number[][];
   selectedQuery: number;
 }) {
-  return <div className="alv-matrix-wrap"><table className="alv-matrix">
+  return <LocalizedContent><div className="alv-matrix-wrap"><table className="alv-matrix">
     <thead><tr><th>Q / K</th>{tokens.map((token, index) => <th key={index}>{index + 1}<small>{token}</small></th>)}</tr></thead>
     <tbody>{weights.map((row, i) => <tr key={i} className={i === selectedQuery ? "is-query" : ""}>
       <th>{i + 1}<small>{tokens[i]}</small></th>
@@ -74,7 +76,7 @@ function AttentionMatrix({ tokens, scores, weights, selectedQuery }: {
         </td>;
       })}
     </tr>)}</tbody>
-  </table></div>;
+  </table></div></LocalizedContent>;
 }
 
 function ScoreRows({ tokens, raw, scores, weights, query }: {
@@ -84,13 +86,13 @@ function ScoreRows({ tokens, raw, scores, weights, query }: {
   weights: number[][];
   query: number;
 }) {
-  return <div className="alv-score-list">
+  return <LocalizedContent><div className="alv-score-list">
     {tokens.map((token, index) => <div key={index}>
       <span>{token} · {index + 1}</span>
       <strong>{Number.isFinite(scores[query][index]) ? scores[query][index].toFixed(3) : "Masked"}</strong>
       <small>{Number.isFinite(scores[query][index]) ? "raw " + raw[query][index].toFixed(3) + " · A " + weights[query][index].toFixed(3) : "causal mask"}</small>
     </div>)}
-  </div>;
+  </div></LocalizedContent>;
 }
 
 export function AttentionLiveStructure() {
@@ -115,7 +117,7 @@ export function AttentionLiveStructure() {
   const q = trace.Q[selectedQuery], k = trace.K[selectedQuery], v = trace.V[selectedQuery];
   const output = trace.O[selectedQuery];
 
-  return <div className="alv-shell">
+  return <LocalizedContent><div className="alv-shell">
     <header className="alv-intro">
       <div>
         <span className="alv-eyebrow">LIVE COMPUTATION · TRANSFORMER ATTENTION</span>
@@ -188,5 +190,5 @@ export function AttentionLiveStructure() {
       <Link href="/lab/attention" className="text-link">Open full Attention laboratory <ArrowRight size={14}/></Link>
     </footer>
     <p className="alv-disclaimer">These matrices are real forward-pass calculations, not learned attention weights. The previous-token and same-word heads are constructed by hand; the random head is seeded. A full trained Transformer learns its projections from data and includes multi-head attention, residual paths, normalization and feed-forward blocks.</p>
-  </div>;
+  </div></LocalizedContent>;
 }
