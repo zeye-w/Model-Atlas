@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { D_K, attention, headWeights, heads, phases, tokenize, type HeadId, type Matrix } from "@/lib/attention";
@@ -29,7 +31,7 @@ export function AttentionLab({ phaseFormulas, phaseSummaries }: { phaseFormulas:
     return () => window.clearTimeout(t);
   }, [playing, phase]);
 
-  return <div className="att-lab">
+  return <LocalizedContent><div className="att-lab">
     <section className="att-stage lab-panel">
       <ol className="mlp-phases att-phases" aria-label="Steps of attention">
         {phases.map((p, i) => <li key={p.id} className={`${i === phase ? "is-current dir-forward" : ""} ${i < phase ? "is-done" : ""}`} aria-current={i === phase ? "step" : undefined}>
@@ -89,13 +91,13 @@ export function AttentionLab({ phaseFormulas, phaseSummaries }: { phaseFormulas:
         <p className="training-meta">The two named heads are constructed by hand so their behaviour follows from the algebra; none of the heads is trained. In a real Transformer, many such heads run in parallel and their weights are learned.</p>
       </section>
     </aside>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 /** Words in a row with arcs from the query word to every key, thickness = attention weight. */
 function TokenArcs({ tokens, weights, query, onSelect, causal }: { tokens: string[]; weights: number[] | null; query: number; onSelect: (i: number) => void; causal: boolean }) {
   const n = tokens.length, W = 700, step = W / n, cx = (i: number) => step * (i + .5), base = 122;
-  return <div className="att-arcs">
+  return <LocalizedContent><div className="att-arcs">
     <svg viewBox={`0 0 ${W} 130`} aria-hidden="true">
       {weights && tokens.map((_, j) => {
         const a = weights[j];
@@ -111,7 +113,7 @@ function TokenArcs({ tokens, weights, query, onSelect, causal }: { tokens: strin
         <span>{t}</span>{weights && <small>{weights[i] < .005 ? "0" : fmt(weights[i])}</small>}
       </button>)}
     </div>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function Heatmap({ title, rows, cols, data, highlightRow, split, square, probability }: {
@@ -119,7 +121,7 @@ function Heatmap({ title, rows, cols, data, highlightRow, split, square, probabi
 }) {
   const finite = data.flat().filter(Number.isFinite);
   const max = Math.max(1e-9, ...finite.map(Math.abs));
-  return <figure className={`att-heat${square ? " is-square" : ""}`}>
+  return <LocalizedContent><figure className={`att-heat${square ? " is-square" : ""}`}>
     <figcaption>{title}</figcaption>
     <div className="att-heat-scroll"><table>
       <thead><tr><th/>{cols.map((c, j) => <th key={j} scope="col" className={split === j ? "split" : ""}>{c}</th>)}</tr></thead>
@@ -136,7 +138,7 @@ function Heatmap({ title, rows, cols, data, highlightRow, split, square, probabi
         })}
       </tr>)}</tbody>
     </table></div>
-  </figure>;
+  </figure></LocalizedContent>;
 }
 
 /** The arithmetic for the selected query word in the current step. */
@@ -153,6 +155,6 @@ function QueryNumbers({ trace, q, phase, scale }: { trace: ReturnType<typeof att
     ["Largest contribution", (() => { const j = trace.A[q].indexOf(Math.max(...trace.A[q])); return `${fmt(trace.A[q][j], 2)} × v(${t[j]}) from position ${j + 1}`; })()],
     ["Most similar value", (() => { const s = trace.similarity[q]; const j = s.indexOf(Math.max(...s)); return `${t[j]} (position ${j + 1}), cosine ${fmt(s[j], 3)}`; })()],
   ];
-  return <div className="mlp-numbers"><table><tbody>{rows.map(([k, v], i) => <tr key={i}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div>;
+  return <LocalizedContent><div className="mlp-numbers"><table><tbody>{rows.map(([k, v], i) => <tr key={i}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table></div></LocalizedContent>;
 }
 
