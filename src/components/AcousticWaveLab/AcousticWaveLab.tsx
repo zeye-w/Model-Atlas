@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, StepForward, Waves } from "lucide-react";
 import {
@@ -26,7 +28,7 @@ function WaveHeatmap({ title, subtitle, values, range, observations, collocation
   source?: { x: number; y: number }; sponge?: boolean;
 }) {
   const cell = 300 / WAVE_GRID_SIZE;
-  return <figure className="pwl-heatmap">
+  return <LocalizedContent><figure className="pwl-heatmap">
     <figcaption><strong>{title}</strong><span>{subtitle}</span></figcaption>
     <svg viewBox="0 0 300 300" role="img" aria-label={title + " wavefield"}>
       {values.map((value, index) => {
@@ -48,16 +50,16 @@ function WaveHeatmap({ title, subtitle, values, range, observations, collocation
       </g>}
     </svg>
     <div className="pwl-axis"><span>y = 1</span><span>x: 0 → 1</span><span>y = 0</span></div>
-  </figure>;
+  </figure></LocalizedContent>;
 }
 
 function Metric({ label, value, hint }: { label: string; value: string; hint: string }) {
-  return <div className="pwl-metric"><span>{label}</span><strong>{value}</strong><small>{hint}</small></div>;
+  return <LocalizedContent><div className="pwl-metric"><span>{label}</span><strong>{value}</strong><small>{hint}</small></div></LocalizedContent>;
 }
 
 function WaveNetworkTrace({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
   const { layerSizes, trace, parameterCount } = snapshot.network;
-  return <section className="pwl-panel">
+  return <LocalizedContent><section className="pwl-panel">
     <div className="pwl-panel-heading">
       <div><h4>Inside the spatiotemporal network</h4><p>Actual activations and derivative channels at x = 0.50, y = 0.50 and the selected time.</p></div>
       <span>{parameterCount.toLocaleString("en")} parameters</span>
@@ -87,7 +89,7 @@ function WaveNetworkTrace({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
       </div>)}
     </div>
     <p className="pwl-note">The three first derivatives and three diagonal second derivatives are propagated analytically through the tanh network. The reverse pass differentiates the PDE loss through uₜₜ, uₓₓ and uᵧᵧ; no finite-difference derivative is used in training.</p>
-  </section>;
+  </section></LocalizedContent>;
 }
 
 function ConstraintPanel({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
@@ -95,7 +97,7 @@ function ConstraintPanel({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
     ["Left · x = 0", "left"], ["Right · x = 1", "right"],
     ["Bottom · y = 0", "bottom"], ["Top · y = 1", "top"],
   ];
-  return <section className="pwl-panel">
+  return <LocalizedContent><section className="pwl-panel">
     <div className="pwl-panel-heading"><div><h4>Initial and boundary constraints</h4><p>Zero initial displacement and velocity; zero-valued outer boundary with a damped sponge layer inside it.</p></div></div>
     <div className="pwl-constraint-grid">
       <div><span>Initial displacement RMS</span><strong>{fmt(snapshot.initialDisplacementRms, 5)}</strong></div>
@@ -106,7 +108,7 @@ function ConstraintPanel({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
       <span>{label}</span><strong>{fmt(snapshot.boundaryByEdge[edge].rms, 5)}</strong>
     </div>)}</div>
     <p className="pwl-note">The dashed inner outline in the wavefield maps marks the {Math.round(WAVE_SPONGE_THICKNESS * 100)}% sponge-layer thickness on each side. This is a quadratic damping sponge, not a PML formulation.</p>
-  </section>;
+  </section></LocalizedContent>;
 }
 
 function WaveLossHistory({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
@@ -122,7 +124,7 @@ function WaveLossHistory({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
   const low = Math.min(-8, Math.floor(Math.min(...logs))), high = Math.max(0, Math.ceil(Math.max(...logs)));
   const x = (step: number) => 12 + step / DEFAULT_WAVE_STEPS * 616;
   const y = (value: number) => 104 - (Math.log10(Math.max(value, 1e-9)) - low) / Math.max(1, high - low) * 88;
-  return <section className="pwl-panel">
+  return <LocalizedContent><section className="pwl-panel">
     <div className="pwl-panel-heading"><div><h4>Composite training objective</h4><p>Log scale · each point averages 25 optimizer steps.</p></div><span>Step {snapshot.step.toLocaleString("en")}</span></div>
     <svg className="pwl-loss-chart" viewBox="0 0 640 128" role="img" aria-label="Acoustic PINN data, PDE, initial and boundary loss history">
       {Array.from({ length: Math.min(6, high - low + 1) }, (_, i) => {
@@ -140,7 +142,7 @@ function WaveLossHistory({ snapshot }: { snapshot: AcousticWaveSnapshot }) {
       <div><span>Boundary</span><strong>{fmt(snapshot.losses.pinn.boundary, 6)}</strong></div>
       <div><span>Total PINN</span><strong>{fmt(snapshot.losses.pinn.total, 6)}</strong></div>
     </div>
-  </section>;
+  </section></LocalizedContent>;
 }
 
 export function AcousticWaveLab() {
@@ -201,7 +203,7 @@ export function AcousticWaveLab() {
   const progress = snapshot.step / DEFAULT_WAVE_STEPS;
   const waveProgress = snapshot.time / snapshot.duration;
 
-  return <div className="pwl-shell">
+  return <LocalizedContent><div className="pwl-shell">
     <header className="pwl-intro">
       <div><span className="pwl-eyebrow">LIVE SCIENTIFIC ML · 2D ACOUSTIC PINN</span>
         <h3>Watch a seismic wavefield evolve through space and time</h3>
@@ -291,5 +293,5 @@ export function AcousticWaveLab() {
       <div className="pwl-progress"><span>{Math.round(waveProgress * 100)}% time</span><i><b style={{ width: waveProgress * 100 + "%" }}/></i></div>
     </div>
     <p className="pwl-disclaimer">This is a synthetic constant-velocity acoustic experiment with an idealized point-like Ricker source and a quadratic sponge absorbing layer. FDTD is a numerical reference, not field data. The sponge is not a PML; the model does not yet include elastic mode conversion, heterogeneous velocity, free-surface physics, or real seismic acquisition geometry.</p>
-  </div>;
+  </div></LocalizedContent>;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Download, Pause, Play, RotateCcw, StepForward } from "lucide-react";
 import { gradientStep, gradients, initialState, makeDataset, type TrainingState } from "@/lib/regression";
@@ -24,7 +26,7 @@ function download(filename: string, content: string, mime: string) {
 function DataPlot({ points, current }: { points: ReturnType<typeof makeDataset>; current: TrainingState }) {
   const fitY1 = yCoord(current.w * -1.15 + current.b);
   const fitY2 = yCoord(current.w * 1.15 + current.b);
-  return <div className="plot-wrap">
+  return <LocalizedContent><div className="plot-wrap">
     <svg id="regression-data-plot" viewBox="0 0 590 350" role="img" aria-label={`Scatter plot of ${points.length} synthetic observations and fitted line at step ${current.step}. Current weight ${current.w.toFixed(3)}, bias ${current.b.toFixed(3)}.`}>
       <rect width="590" height="350" fill="#fdfcfa"/>
       {[-1,0,1,2,3].map((y)=><g key={y}><line x1="55" y1={yCoord(y)} x2="565" y2={yCoord(y)} stroke="#ece8df"/><text x="44" y={yCoord(y)+4} textAnchor="end" fontSize="11" fill="#6e6b63">{y}</text></g>)}
@@ -36,7 +38,7 @@ function DataPlot({ points, current }: { points: ReturnType<typeof makeDataset>;
       <text x="549" y="341" textAnchor="end" fontSize="11" fill="#6e6b63">feature x</text>
       <text x="63" y="15" fontSize="11" fill="#6e6b63">target y</text>
     </svg>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function LossPlot({ history }: { history: TrainingState[] }) {
@@ -45,13 +47,13 @@ function LossPlot({ history }: { history: TrainingState[] }) {
   const x = (step: number) => left + (step / LIMIT) * (w-left-right);
   const y = (loss: number) => h-bottom - (loss / maxLoss) * (h-top-bottom);
   const path = history.map((p,i)=>`${i===0?"M":"L"} ${x(p.step).toFixed(2)} ${y(p.loss).toFixed(2)}`).join(" ");
-  return <div className="plot-wrap"><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Loss history with ${history.length} recorded steps. Latest mean squared error ${history[history.length-1].loss.toFixed(5)}.`}>
+  return <LocalizedContent><div className="plot-wrap"><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Loss history with ${history.length} recorded steps. Latest mean squared error ${history[history.length-1].loss.toFixed(5)}.`}>
     <rect width={w} height={h} fill="#fdfcfa"/>
     {[0,.5,1].map((fraction)=><g key={fraction}><line x1={left} x2={w-right} y1={y(maxLoss*fraction)} y2={y(maxLoss*fraction)} stroke="#ece8df"/><text x={left-9} y={y(maxLoss*fraction)+4} textAnchor="end" fontSize="10.5" fill="#6e6b63">{(maxLoss*fraction).toFixed(2)}</text></g>)}
     {[0,60,120,180,240].map((step)=><text key={step} x={x(step)} y={h-8} textAnchor="middle" fontSize="10.5" fill="#6e6b63">{step}</text>)}
     <path d={path} stroke="#c96442" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     <circle cx={x(history[history.length-1].step)} cy={y(history[history.length-1].loss)} r="4.5" fill="#c96442" stroke="white" strokeWidth="1.5"/>
-  </svg></div>;
+  </svg></div></LocalizedContent>;
 }
 
 export function RegressionLab() {
@@ -102,7 +104,7 @@ export function RegressionLab() {
     download(`model-atlas-linear-step-${current.step}.svg`,new XMLSerializer().serializeToString(cloned),"image/svg+xml;charset=utf-8");
   };
 
-  return <div className="lab-workspace">
+  return <LocalizedContent><div className="lab-workspace">
     <div className="lab-main-column">
       <section className="lab-panel"><div className="lab-panel-heading"><div><h2>Fitting a line to observations</h2><p className="lab-panel-subtitle">Synthetic dataset · 42 observations · full-batch gradient descent</p></div></div><DataPlot points={points} current={current}/><div className="chart-legend"><span><i className="legend-mark legend-data"/> Observations</span><span><i className="legend-mark legend-fit"/> Fitted line</span><span><i className="legend-mark legend-true"/> Ground truth</span></div></section>
       <section className="lab-panel"><div className="lab-panel-heading"><div><h2>Training loss</h2><p className="lab-panel-subtitle">Mean squared error over gradient updates</p></div></div><LossPlot history={history}/></section>
@@ -118,5 +120,5 @@ export function RegressionLab() {
       <section className="lab-panel"><div className="lab-panel-heading"><h2>Mathematical inspector</h2><p className="lab-panel-subtitle">Mean squared error objective</p></div><div className="lab-math">ŷ = {current.w.toFixed(3)}x {current.b>=0?"+":"−"} {Math.abs(current.b).toFixed(3)}</div><div className="metric-row"><div className="metric"><strong>{current.loss.toFixed(3)}</strong><span>Loss (MSE)</span></div><div className="metric"><strong>{grad.w.toFixed(3)}</strong><span>∂L/∂w</span></div><div className="metric"><strong>{grad.b.toFixed(3)}</strong><span>∂L/∂b</span></div></div><p className="lab-math-small">Every step calculates predictions, MSE gradients and updated coefficients. The green dashed line is the known generating function, not an inferred result.</p></section>
       <section className="lab-panel"><div className="lab-panel-heading"><h2>Export experiment</h2><p className="lab-panel-subtitle">Reproducible record</p></div><div className="lab-note"><CheckCircle2 size={15} aria-hidden="true"/><span>Actual browser-side training — not a prerecorded animation. Saved JSON includes all observations, hyperparameters, full loss history and final gradients.</span></div><div className="export-buttons"><button type="button" className="btn" onClick={exportJson}><Download size={14}/> Export JSON</button><button type="button" className="btn" onClick={exportSvg}><Download size={14}/> Export SVG</button></div></section>
     </div>
-  </div>;
+  </div></LocalizedContent>;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { DEFAULT_CONFIG, DEFAULT_STEPS, INVERSE_DEFAULTS, MU_WARMUP, PinnSession, type HistoryPoint, type PinnConfig, type PinnSnapshot, type Scenario } from "@/lib/pinn/session";
@@ -67,7 +69,7 @@ export function PinnLab({ formulas }: { formulas: Record<PinnFormulaId, ReactNod
   const obsWindow = inverse ? INVERSE_DEFAULTS.window! : config.window;
   const progress = snap.step / DEFAULT_STEPS;
 
-  return <div className="pinn-lab">
+  return <LocalizedContent><div className="pinn-lab">
     <div className="reg-tabs pinn-tabs" role="tablist" aria-label="Scenario">
       {SCENARIOS.map((s) => <button key={s.id} role="tab" aria-selected={config.scenario === s.id} onClick={() => update({ scenario: s.id })}>{s.label}</button>)}
     </div>
@@ -133,7 +135,7 @@ export function PinnLab({ formulas }: { formulas: Record<PinnFormulaId, ReactNod
       <p className="training-meta">Here μ = 4 and k = 400 (δ = 2, ω₀ = 20), λ₀ = 0.1. The residual needs u′ and u″ of the network with respect to its input t; they are carried through every layer alongside the values:</p>
       {formulas.derivative}
     </section>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function note(s: PinnSnapshot, status: Status, inverse: boolean) {
@@ -159,19 +161,19 @@ const line = (xs: number[], ys: number[], y: (v: number) => number) => xs.map((x
 
 function Frame({ h, yMin, yMax, ticks, label, children, id }: { h: number; yMin: number; yMax: number; ticks: number[]; label: string; children: (y: (v: number) => number) => ReactNode; id: string }) {
   const y = (v: number) => PAD.t + (1 - (v - yMin) / (yMax - yMin)) * (h - PAD.t - PAD.b);
-  return <svg className="reg-plot" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={label}>
+  return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={label}>
     <defs><clipPath id={id}><rect x={PAD.l} y={PAD.t} width={W - PAD.l - PAD.r} height={h - PAD.t - PAD.b}/></clipPath></defs>
     <g className="reg-axes">
       {ticks.map((v) => <g key={v}><line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)}/><text x={PAD.l - 6} y={y(v) + 4} textAnchor="end">{fmt(v, Math.abs(v) < 10 && v % 1 ? 1 : 0)}</text></g>)}
       {[0, .25, .5, .75, 1].map((v) => <text key={v} x={sx(v)} y={h - 8} textAnchor={v === 1 ? "end" : "middle"}>{v}</text>)}
     </g>
     <g clipPath={`url(#${id})`}>{children(y)}</g>
-  </svg>;
+  </svg></LocalizedContent>;
 }
 
 function SolutionPlot({ snap, window }: { snap: PinnSnapshot; window: number }) {
   const h = 300;
-  return <Frame h={h} yMin={-1.25} yMax={1.25} ticks={[-1, -.5, 0, .5, 1]} id="pinn-sol"
+  return <LocalizedContent><Frame h={h} yMin={-1.25} yMax={1.25} ticks={[-1, -.5, 0, .5, 1]} id="pinn-sol"
     label={`Solution after ${snap.step} steps: data-only RMSE ${snap.rmseData.toFixed(3)}, PINN RMSE ${snap.rmsePinn.toFixed(3)} against the exact solution`}>
     {(y) => <>
       <rect x={sx(0)} y={PAD.t} width={sx(window) - sx(0)} height={h - PAD.t - PAD.b} className="pinn-window"/>
@@ -183,7 +185,7 @@ function SolutionPlot({ snap, window }: { snap: PinnSnapshot; window: number }) 
       <path d={line(snap.grid, snap.pinn, y)} fill="none" stroke={ACCENT} strokeWidth={2.6} strokeLinejoin="round"/>
       {snap.observations.map((o, i) => <circle key={i} cx={sx(o.t)} cy={y(o.u)} r={3.6} fill="#1f1e1c" stroke="#fff" strokeWidth={1.1}/>)}
     </>}
-  </Frame>;
+  </Frame></LocalizedContent>;
 }
 
 function niceSymmetric(values: number[]) {
@@ -199,7 +201,7 @@ function ResidualPlot({ snap }: { snap: PinnSnapshot }) {
   const sorted = snap.residual.map(Math.abs).sort((a, b) => a - b);
   const top = niceSymmetric([sorted[Math.floor(sorted.length * .97)]]);
   const rms = Math.sqrt(snap.residual.reduce((s, r) => s + r * r, 0) / snap.residual.length);
-  return <>
+  return <LocalizedContent><>
     <Frame h={h} yMin={-top} yMax={top} ticks={[-top, 0, top]} id="pinn-res" label={`Physics residual of the PINN; root mean square ${rms.toFixed(2)}`}>
       {(y) => <>
         {snap.collocation.map((t) => <line key={t} x1={sx(t)} x2={sx(t)} y1={h - PAD.b} y2={h - PAD.b - 6} stroke={GOLD} strokeWidth={1.4}/>)}
@@ -209,7 +211,7 @@ function ResidualPlot({ snap }: { snap: PinnSnapshot }) {
       </>}
     </Frame>
     <p className="training-meta">RMS residual on the grid: <strong>{fmt(rms, 2)}</strong>. For scale, u″ and ku each swing through about ±400 here, so the residual is the small difference left when they nearly cancel. Between widely spaced collocation points the residual is unconstrained — try M = 8.</p>
-  </>;
+  </></LocalizedContent>;
 }
 
 function LossPlot({ history }: { history: HistoryPoint[] }) {
@@ -224,7 +226,7 @@ function LossPlot({ history }: { history: HistoryPoint[] }) {
   const x = (s: number) => PAD.l + (s / last) * (W - PAD.l - PAD.r);
   const y = (v: number) => PAD.t + (1 - (Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo)) * (h - PAD.t - PAD.b);
   const ticks = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((_, i, a) => a.length <= 6 || i % 2 === (a.length - 1) % 2);
-  return <svg className="reg-plot" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={`Loss history over ${last} steps`}>
+  return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={`Loss history over ${last} steps`}>
     <g className="reg-axes">
       {ticks.map((e) => <g key={e}><line x1={PAD.l} x2={W - PAD.r} y1={y(10 ** e)} y2={y(10 ** e)}/><text x={PAD.l - 6} y={y(10 ** e) + 4} textAnchor="end">10{superscript(e)}</text></g>)}
       {[0, .25, .5, .75, 1].map((f) => <text key={f} x={x(f * last)} y={h - 8} textAnchor={f === 1 ? "end" : "middle"}>{Math.round(f * last).toLocaleString("en")}</text>)}
@@ -232,7 +234,7 @@ function LossPlot({ history }: { history: HistoryPoint[] }) {
     {history.length > 1 && series.map(([color, v]) => <polyline key={color} fill="none" stroke={color} strokeWidth={1.7} strokeLinejoin="round"
       points={history.map((p, i) => `${x(p.step).toFixed(1)},${y(v[i]).toFixed(1)}`).join(" ")}/>)}
     {history.length > 1 && (() => { const p = history[history.length - 1]; return <text x={W - PAD.r} y={PAD.t + 10} textAnchor="end" className="pinn-caption">physics {sci(p.pinn.physics)} · data {sci(p.pinn.data)}</text>; })()}
-  </svg>;
+  </svg></LocalizedContent>;
 }
 
 function MuPlot({ history, trueMu }: { history: HistoryPoint[]; trueMu: number }) {
@@ -242,7 +244,7 @@ function MuPlot({ history, trueMu }: { history: HistoryPoint[]; trueMu: number }
   const x = (s: number) => PAD.l + (s / last) * (W - PAD.l - PAD.r);
   const y = (v: number) => PAD.t + (1 - v / top) * (h - PAD.t - PAD.b);
   const ticks = [0, top / 2, top];
-  return <svg className="reg-plot" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={`Estimated damping coefficient; latest ${history[history.length - 1].mu.toFixed(2)}, true ${trueMu}`}>
+  return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${W} ${h}`} role="img" aria-label={`Estimated damping coefficient; latest ${history[history.length - 1].mu.toFixed(2)}, true ${trueMu}`}>
     <g className="reg-axes">
       {ticks.map((v) => <g key={v}><line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)}/><text x={PAD.l - 6} y={y(v) + 4} textAnchor="end">{v}</text></g>)}
       {[0, .25, .5, .75, 1].map((f) => <text key={f} x={x(f * last)} y={h - 8} textAnchor={f === 1 ? "end" : "middle"}>{Math.round(f * last).toLocaleString("en")}</text>)}
@@ -250,11 +252,11 @@ function MuPlot({ history, trueMu }: { history: HistoryPoint[]; trueMu: number }
     <line x1={PAD.l} x2={W - PAD.r} y1={y(trueMu)} y2={y(trueMu)} className="reg-truth"/>
     <rect x={x(0)} y={PAD.t} width={x(MU_WARMUP) - x(0)} height={h - PAD.t - PAD.b} fill={MUTED} fillOpacity={.1}/>
     <polyline fill="none" stroke={ACCENT} strokeWidth={2} strokeLinejoin="round" points={history.map((p) => `${x(p.step).toFixed(1)},${y(Math.min(p.mu, top)).toFixed(1)}`).join(" ")}/>
-  </svg>;
+  </svg></LocalizedContent>;
 }
 
 function Legend({ items }: { items: [string, string, "line" | "dash" | "dot" | "tick"][] }) {
-  return <ul className="pinn-legend">
+  return <LocalizedContent><ul className="pinn-legend">
     {items.map(([text, color, kind]) => <li key={text}>
       <svg width="22" height="12" aria-hidden="true">
         {kind === "line" && <line x1={1} x2={21} y1={6} y2={6} stroke={color} strokeWidth={2.4}/>}
@@ -263,7 +265,7 @@ function Legend({ items }: { items: [string, string, "line" | "dash" | "dot" | "
         {kind === "tick" && <line x1={11} x2={11} y1={2} y2={11} stroke={color} strokeWidth={1.8}/>}
       </svg>{text}
     </li>)}
-  </ul>;
+  </ul></LocalizedContent>;
 }
 
 function Segmented<T extends number>({ label, options, value, onChange }: { label: string; options: [T, string][]; value: T; onChange: (v: T) => void }) {

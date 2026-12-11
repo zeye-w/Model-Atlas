@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { getModelStructureSpec } from "@/lib/model-structure";
@@ -20,35 +22,35 @@ const P = {
 };
 
 function Flow({ d, delay = 0, color = P.terracotta }: { d: string; delay?: number; color?: string }) {
-  return <g>
+  return <LocalizedContent><g>
     <path d={d} fill="none" stroke={P.line} strokeWidth="1.35" strokeLinecap="round"/>
     <path d={d} pathLength="100" fill="none" stroke={color} strokeWidth="2.1" strokeLinecap="round"
       strokeDasharray="7 105" className="msv-flow" style={{ animationDelay: delay + "s" }}/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function Dot({ x, y, r = 6, color = P.blue, ring = false }: { x: number; y: number; r?: number; color?: string; ring?: boolean }) {
-  return <g className="msv-dot">
+  return <LocalizedContent><g className="msv-dot">
     {ring && <circle cx={x} cy={y} r={r + 7} fill="none" stroke={color} strokeOpacity=".34" strokeWidth="1.2" className="msv-ring"/>}
     <circle cx={x} cy={y} r={r} fill={color} fillOpacity=".9" stroke="#fff" strokeWidth="1.2"/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function Box({ x, y, w = 112, h = 48, title, subtitle, color = P.blue }: {
   x: number; y: number; w?: number; h?: number; title: string; subtitle?: string; color?: string;
 }) {
-  return <g className="msv-box">
+  return <LocalizedContent><g className="msv-box">
     <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx="9" fill="#fff" stroke={P.line} strokeWidth="1.1"/>
     <rect x={x - w / 2 + 1} y={y - h / 2 + 1} width="3" height={h - 2} rx="1.5" fill={color} opacity=".8"/>
     <text x={x} y={subtitle ? y - 2 : y + 4} textAnchor="middle" className="msv-node-label">{title}</text>
     {subtitle && <text x={x} y={y + 14} textAnchor="middle" className="msv-node-sub">{subtitle}</text>}
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function Label({ x, y, children, anchor = "middle" }: {
   x: number; y: number; children: ReactNode; anchor?: "start" | "middle" | "end";
 }) {
-  return <text x={x} y={y} textAnchor={anchor} className="msv-label">{children}</text>;
+  return <LocalizedContent><text x={x} y={y} textAnchor={anchor} className="msv-label">{children}</text></LocalizedContent>;
 }
 
 function NetworkGraphic({ pinn = false }: { pinn?: boolean }) {
@@ -57,7 +59,7 @@ function NetworkGraphic({ pinn = false }: { pinn?: boolean }) {
   const positions: Point[][] = layers.map((count, layer) => Array.from({ length: count }, (_, index) => ({
     x: xs[layer], y: 150 + (index - (count - 1) / 2) * Math.min(48, 180 / Math.max(1, count - 1)),
   })));
-  return <g>
+  return <LocalizedContent><g>
     {positions.slice(0, -1).map((column, layer) => column.map((from, i) => positions[layer + 1].map((to, j) =>
       <Flow key={layer + "-" + i + "-" + j} d={"M " + (from.x + 7) + " " + from.y + " L " + (to.x - 7) + " " + to.y}
         delay={(layer * 7 + i * 2 + j) * .045} color={(i + j + layer) % 3 === 0 ? P.sage : P.terracotta}/>)))}
@@ -75,12 +77,12 @@ function NetworkGraphic({ pinn = false }: { pinn?: boolean }) {
       <Box x={678} y={218} w={78} h={40} title="Boundary" subtitle="residual" color={P.gold}/>
       <Box x={570} y={274} w={130} h={34} title="Composite loss" color={P.terracotta}/>
     </>}
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function LinearGraphic() {
   const ys = [82, 150, 218];
-  return <g>
+  return <LocalizedContent><g>
     {ys.map((y, i) => <g key={i}>
       <Flow d={"M 125 " + y + " L 330 150"} delay={i * .35} color={i === 1 ? P.sage : P.blue}/>
       <Label x={225} y={y + (150 - y) * .5 - 7}>{"w" + (i + 1)}</Label>
@@ -91,7 +93,7 @@ function LinearGraphic() {
     <Flow d="M 448 150 L 570 150" delay={.6} color={P.terracotta}/>
     <Dot x={615} y={150} r={12} color={P.terracotta} ring/>
     <Label x={615} y={181}>ŷ</Label><Label x={385} y={242}>Linear mapping</Label>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function NeighborsGraphic() {
@@ -102,7 +104,7 @@ function NeighborsGraphic() {
   ] as const;
   const query = { x: 365, y: 155 };
   const neighbours = [1,3,6,8,9];
-  return <g>
+  return <LocalizedContent><g>
     <path d="M 48 36 L 48 270 L 670 270" fill="none" stroke={P.line} strokeWidth="1"/>
     <Label x={360} y={292}>Feature space</Label>
     {neighbours.map((index, i) => {
@@ -115,7 +117,7 @@ function NeighborsGraphic() {
     <path d={"M " + (query.x - 7) + " " + query.y + " H " + (query.x + 7) + " M " + query.x + " " + (query.y - 7) + " V " + (query.y + 7)} stroke={P.terracotta} strokeWidth="1.5"/>
     <Label x={query.x} y={query.y - 25}>Query</Label>
     <Box x={580} y={170} w={120} h={48} title="K = 5" subtitle="majority vote" color={P.terracotta}/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function TreeGraphic() {
@@ -129,7 +131,7 @@ function TreeGraphic() {
     {x:620,y:252,title:"Class B",color:P.terracotta,leaf:true},
   ];
   const edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
-  return <g>
+  return <LocalizedContent><g>
     {edges.map(([a,b], i) => <Flow key={i} d={"M " + nodes[a].x + " " + (nodes[a].y + 20) + " L " + nodes[b].x + " " + (nodes[b].y - 19)} color={P.sage} delay={i * .18}/>)}
     {nodes.map((node, i) => <g key={i}>
       <rect x={node.x - (node.leaf ? 54 : 62)} y={node.y - 19} width={node.leaf ? 108 : 124} height="38" rx="8"
@@ -137,12 +139,12 @@ function TreeGraphic() {
       <text x={node.x} y={node.y + 4} textAnchor="middle" className="msv-node-label">{node.title}</text>
     </g>)}
     <Label x={205} y={205}>yes</Label><Label x={515} y={205}>no</Label>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function CnnGraphic() {
   const cells = Array.from({length:16},(_,i)=>({x:55+(i%4)*20,y:83+Math.floor(i/4)*20,opacity:.18+((i*7)%8)*.08}));
-  return <g>
+  return <LocalizedContent><g>
     <Label x={92} y={45}>Input image</Label>
     {cells.map((cell,i)=><rect key={i} x={cell.x} y={cell.y} width="17" height="17" rx="2" fill={P.blue} fillOpacity={cell.opacity}/>)}
     <rect x="75" y="103" width="40" height="40" fill="none" stroke={P.terracotta} strokeWidth="2" rx="2" className="msv-kernel-window"/>
@@ -161,11 +163,11 @@ function CnnGraphic() {
     {[0,1,2].map(i=><Dot key={i} x={615} y={83+i*38} color={P.blue}/>)}
     <Flow d="M 625 120 L 675 120" color={P.terracotta}/>
     <Box x={680} y={120} w={76} h={58} title="Head" subtitle="predict" color={P.terracotta}/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function TransformerGraphic() {
-  return <g>
+  return <LocalizedContent><g>
     {[0,1,2,3].map(i=><g key={i}>
       <rect x={34+i*38} y="112" width="30" height="48" rx="5" fill="#fff" stroke={P.blue}/>
       <text x={49+i*38} y="140" textAnchor="middle" className="msv-node-label">{"t"+(i+1)}</text>
@@ -186,11 +188,11 @@ function TransformerGraphic() {
     <Label x={610} y={197}>Attention</Label>
     <Flow d="M 650 136 L 684 136" color={P.terracotta}/>
     <Box x={688} y={136} w={64} h={54} title="FFN" subtitle="output" color={P.terracotta}/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function DiffusionGraphic() {
-  return <g>
+  return <LocalizedContent><g>
     <Label x={75} y={55}>Data x₀</Label><Label x={245} y={55}>Forward noising</Label>
     <Label x={430} y={55}>Denoiser εθ</Label><Label x={650} y={55}>Generated x₀</Label>
     {[0,1,2,3].map(step=><g key={step} transform={"translate("+(42+step*65)+" 104)"}>
@@ -204,12 +206,12 @@ function DiffusionGraphic() {
     <path d="M 550 126 C 610 126 610 225 550 225" fill="none" stroke={P.sage} strokeDasharray="4 5" strokeWidth="1.5"/>
     <Label x={270} y={180}>t → T</Label><Label x={635} y={180}>T → 0</Label>
     <Label x={270} y={245}>Gradually add noise</Label><Label x={650} y={245}>Iteratively denoise</Label>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function RbfNetworkGraphic() {
   const centers = [65,112,159,206,253].map((y,i)=>({x:340+(i%2)*12,y}));
-  return <g>
+  return <LocalizedContent><g>
     <Dot x={70} y={116} color={P.blue} ring/><Label x={70} y={147}>x₁</Label>
     <Dot x={70} y={196} color={P.blue} ring/><Label x={70} y={227}>x₂</Label>
     {centers.map((point,i)=><g key={i}>
@@ -221,12 +223,12 @@ function RbfNetworkGraphic() {
     <Flow d="M 390 159 L 540 159" color={P.terracotta}/>
     <Box x={600} y={159} w={120} h={62} title="Σ wₖφₖ(x)" subtitle="linear output" color={P.terracotta}/>
     <Label x={340} y={30}>Gaussian centres</Label>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function KernelGraphic() {
   const points = [[82,76,-1],[122,112,-1],[175,78,-1],[225,126,-1],[270,84,-1],[100,220,1],[165,196,1],[218,240,1],[275,205,1],[315,242,1]] as const;
-  return <g>
+  return <LocalizedContent><g>
     <rect x="35" y="35" width="330" height="235" rx="9" fill="#fff" stroke={P.line}/>
     <path d="M 48 150 H 350 M 195 45 V 260" stroke={P.line} strokeWidth="1"/>
     <path d="M 55 200 C 100 185 115 155 150 160 S 225 195 245 165 S 300 125 340 145" fill="none" stroke={P.terracotta} strokeWidth="2.3"/>
@@ -240,11 +242,11 @@ function KernelGraphic() {
     <Flow d="M 566 150 L 630 150" color={P.terracotta}/>
     <Box x={670} y={150} w={84} h={62} title="Margin" subtitle="f(x) = 0" color={P.sage}/>
     <Label x={510} y={205}>Similarity mapping</Label>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function AdaBoostGraphic() {
-  return <g>
+  return <LocalizedContent><g>
     <Box x={85} y={145} w={116} h={60} title="Sample weights" subtitle="D₁" color={P.blue}/>
     <Flow d="M 145 145 L 230 145" color={P.terracotta}/>
     {[0,1,2].map(i=><g key={i}>
@@ -255,11 +257,11 @@ function AdaBoostGraphic() {
     <Label x={400} y={75}>Increase weight on hard examples</Label>
     <Flow d="M 610 145 L 675 145" color={P.terracotta}/>
     <Box x={680} y={145} w={76} h={60} title="Vote" subtitle="Σ αₘhₘ" color={P.gold}/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function GradientBoostingGraphic() {
-  return <g>
+  return <LocalizedContent><g>
     <Box x={75} y={145} w={110} h={58} title="F₀(x)" subtitle="initial guess" color={P.blue}/>
     <Flow d="M 130 145 L 205 145" color={P.terracotta}/>
     <Box x={255} y={145} w={92} h={58} title="Residuals" subtitle="−∇L" color={P.gold}/>
@@ -270,12 +272,12 @@ function GradientBoostingGraphic() {
     <Flow d="M 632 145 C 660 145 655 235 585 235" color={P.gold}/>
     <Box x={585} y={235} w={96} h={42} title="Next round" color={P.terracotta}/>
     <Label x={355} y={48}>Additive corrections</Label>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function ForestGraphic() {
   const treeX = [245,390,535];
-  return <g>
+  return <LocalizedContent><g>
     <Box x={88} y={150} w={124} h={62} title="Bootstrap" subtitle="sample data" color={P.blue}/>
     {treeX.map((x,i)=><g key={i}>
       <Flow d={"M 150 150 C 185 150 185 "+(80+i*70)+" "+(x-48)+" "+(80+i*70)} color={P.sage} delay={i*.25}/>
@@ -285,11 +287,11 @@ function ForestGraphic() {
     </g>)}
     <Flow d="M 575 165 L 640 165" color={P.terracotta}/>
     <Box x={680} y={165} w={76} h={62} title="Vote" subtitle="average" color={P.terracotta}/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function CatBoostGraphic() {
-  return <g>
+  return <LocalizedContent><g>
     <Box x={80} y={145} w={124} h={66} title="Ordered stats" subtitle="categorical data" color={P.blue}/>
     <Flow d="M 142 145 L 230 145" color={P.terracotta}/>
     <g>
@@ -302,13 +304,13 @@ function CatBoostGraphic() {
     </g>
     <Flow d="M 470 145 L 555 145" color={P.terracotta}/>
     <Box x={620} y={145} w={116} h={64} title="Leaf values" subtitle="regularized" color={P.gold}/>
-  </g>;
+  </g></LocalizedContent>;
 }
 
 export function ModelStructureViewer({ slug, name, color, architecture, compact = false }: Props) {
   const spec = getModelStructureSpec(slug);
   const [active, setActive] = useState(0);
-  if (!spec) return <div className="msv-fallback">Structure diagram is being prepared for this model.</div>;
+  if (!spec) return <LocalizedContent><div className="msv-fallback">Structure diagram is being prepared for this model.</div></LocalizedContent>;
   const stage = Math.min(active, architecture.length - 1);
   const graphic = (() => {
     switch (spec.kind) {
@@ -329,7 +331,7 @@ export function ModelStructureViewer({ slug, name, color, architecture, compact 
     }
   })();
 
-  return <div className={"model-structure-viewer" + (compact ? " msv-compact" : "")} style={{ "--msv-accent": color } as CSSProperties}>
+  return <LocalizedContent><div className={"model-structure-viewer" + (compact ? " msv-compact" : "")} style={{ "--msv-accent": color } as CSSProperties}>
     {!compact && <div className="msv-heading">
       <div><span className="msv-eyebrow">{spec.eyebrow}</span><h3>{name} · structure map</h3><p>{spec.summary}</p></div>
       <span className="msv-concept-tag">Conceptual structure</span>
@@ -356,5 +358,5 @@ export function ModelStructureViewer({ slug, name, color, architecture, compact 
         <p>{spec.stageDetails[stage] || spec.summary}</p>
       </div>
     </>}
-  </div>;
+  </div></LocalizedContent>;
 }

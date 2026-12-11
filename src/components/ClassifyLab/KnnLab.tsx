@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { accuracy, makeClassData, type DatasetKind } from "@/lib/classify/data";
@@ -83,7 +85,7 @@ export function KnnLab() {
   }).join(" ");
   const [qx, qy] = toScreen(frame, q);
 
-  return <div className="cls-lab">
+  return <LocalizedContent><div className="cls-lab">
     <section className="cls-main lab-panel">
       <ol className="mlp-phases att-phases" aria-label="Steps of a KNN prediction">
         {STEPS.map((s, i) => <li key={s.title} className={`${i === step ? "is-current dir-forward" : ""} ${i < step ? "is-done" : ""}`} aria-current={i === step ? "step" : undefined}>
@@ -132,7 +134,7 @@ export function KnnLab() {
         <p className="training-meta">{stretched && !standardize ? "x₁ now spans a range ten times wider, so it dominates every distance: the neighbourhood squashes into a thin vertical band and x₂ barely matters. Watch the held-out accuracy at your k drop, then turn on standardising to fix it." : "KNN has no training step: the “model” is the stored training set, and all the work happens at prediction time."}</p>
       </DataControls>
     </aside>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function VotePanel({ step, result, classes, metric, weighting, qModel, train, ranked }: {
@@ -141,25 +143,25 @@ function VotePanel({ step, result, classes, metric, weighting, qModel, train, ra
 }) {
   if (step === 0) {
     const shown = ranked.slice(0, 5);
-    return <div className="mlp-numbers"><table><tbody>
+    return <LocalizedContent><div className="mlp-numbers"><table><tbody>
       {shown.map((n, i) => { const p = train[n.index].x, dx = p[0] - qModel[0], dy = p[1] - qModel[1];
         return <tr key={n.index}><th scope="row">#{i + 1} · class {CLASS_NAMES[n.label]}</th>
           <td>{metric === "euclidean" ? `√(${fmt(dx)}² + ${fmt(dy)}²)` : `|${fmt(dx)}| + |${fmt(dy)}|`} = {fmt(n.distance, 3)}</td></tr>; })}
       <tr><th scope="row">…</th><td>{ranked.length} distances in total{metric === "euclidean" ? " (Euclidean)" : " (Manhattan)"}</td></tr>
-    </tbody></table></div>;
+    </tbody></table></div></LocalizedContent>;
   }
   if (step === 1) {
-    return <div className="mlp-numbers"><table><tbody>
+    return <LocalizedContent><div className="mlp-numbers"><table><tbody>
       {result.neighbors.map((n, i) => <tr key={n.index}><th scope="row">#{i + 1}</th><td><b style={{ color: CLASS_COLORS[n.label] }}>class {CLASS_NAMES[n.label]}</b> · distance {fmt(n.distance, 3)}</td></tr>)}
-    </tbody></table></div>;
+    </tbody></table></div></LocalizedContent>;
   }
   const max = Math.max(...result.scores, 1e-9);
-  return <div className="cls-votes">
+  return <LocalizedContent><div className="cls-votes">
     {Array.from({ length: classes }, (_, c) => <div key={c} className="cls-vote-row">
       <span>Class {CLASS_NAMES[c]}</span>
       <div className="mlp-grad-track"><i style={{ width: `${(result.scores[c] / max) * 100}%`, background: CLASS_COLORS[c], top: 0, bottom: 0 }}/></div>
       <span className="mlp-grad-value">{weighting === "uniform" ? result.scores[c] : fmt(result.scores[c], 2)}</span>
     </div>)}
     <p className="training-meta">Prediction: <b style={{ color: CLASS_COLORS[result.label] }}>class {CLASS_NAMES[result.label]}</b>{weighting === "distance" ? " (scores are sums of 1 / distance)" : ` (${result.scores[result.label]} of ${result.neighbors.length} votes)`}.</p>
-  </div>;
+  </div></LocalizedContent>;
 }

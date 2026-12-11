@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
 import { makeRegressionData, truth, type Point, type RegressionData } from "@/lib/ensembles/data";
@@ -68,7 +70,7 @@ export function RegressionLab() {
   const setParam = (key: string, value: number) => { setParams((p) => ({ ...p, [algo]: { ...p[algo], [key]: value } })); setStageIndex(null); };
   const best = result.stages.reduce((b, s, i) => (s.test < result.stages[b].test ? i : b), 0);
 
-  return <div className="reg-lab">
+  return <LocalizedContent><div className="reg-lab">
     <div className="reg-tabs" role="tablist" aria-label="Algorithm">
       {algorithmIds.map((id) => <button key={id} role="tab" aria-selected={algo === id} onClick={() => choose(id)}>{algorithms[id].name}</button>)}
     </div>
@@ -143,7 +145,7 @@ export function RegressionLab() {
       </table></div>
       <p className="training-meta">RMSE = root-mean-square error. “Best test RMSE” is the lowest held-out error at any round; picking that round is a form of early stopping that peeks at the test set, so treat it as a diagnostic, not a score. Fit times are measured in your browser.</p>
     </section>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function detailTitle(algo: AlgorithmId) {
@@ -172,10 +174,10 @@ const path = (xs: number[], ys: number[], sx: (v: number) => number, sy: (v: num
 function Axes({ yMin, yMax, h = PH, ticks = 4 }: { yMin: number; yMax: number; h?: number; ticks?: number }) {
   const { x, y } = scales(yMin, yMax, h);
   const ys = Array.from({ length: ticks + 1 }, (_, i) => yMin + (i / ticks) * (yMax - yMin));
-  return <g className="reg-axes">
+  return <LocalizedContent><g className="reg-axes">
     {ys.map((v) => <g key={v}><line x1={PAD.l} x2={PW - PAD.r} y1={y(v)} y2={y(v)}/><text x={PAD.l - 6} y={y(v) + 4} textAnchor="end">{fmt(v, 1)}</text></g>)}
     {[0, .25, .5, .75, 1].map((v) => <text key={v} x={x(v)} y={h - 8} textAnchor="middle">{v}</text>)}
-  </g>;
+  </g></LocalizedContent>;
 }
 
 function yRange(points: Point[]) {
@@ -191,7 +193,7 @@ function FitPlot({ data, result, k, algo }: { data: RegressionData; result: FitR
   const weights = algo === "adaboost" ? stage.pointValues : undefined;
   const wMax = weights ? Math.max(...weights) : 1;
   const trueCurve = data.grid.map(truth);
-  return <svg className="reg-plot" viewBox={`0 0 ${PW} ${PH}`} role="img"
+  return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${PW} ${PH}`} role="img"
     aria-label={`${algorithms[algo].name} after stage ${k + 1}: train RMSE ${stage.train.toFixed(3)}, test RMSE ${stage.test.toFixed(3)}`}>
     <defs><clipPath id="reg-clip"><rect x={PAD.l} y={PAD.t} width={PW - PAD.l - PAD.r} height={PH - PAD.t - PAD.b}/></clipPath></defs>
     <Axes yMin={yMin} yMax={yMax}/>
@@ -206,7 +208,7 @@ function FitPlot({ data, result, k, algo }: { data: RegressionData; result: FitR
         r={weights ? 2 + 7 * Math.sqrt(weights[i] / wMax) : 3.4} className="reg-train" style={weights ? { fill: ACCENT, fillOpacity: .45 } : undefined}/>)}
       <path d={path(data.grid, stage.curve, x, y)} className="reg-curve"/>
     </g>
-  </svg>;
+  </svg></LocalizedContent>;
 }
 
 function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; result: FitResult; k: number; algo: AlgorithmId; params: Record<string, number> }) {
@@ -220,7 +222,7 @@ function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; r
     const [yMin, yMax] = yRange(data.train);
     const { x, y } = scales(yMin, yMax, h);
     const barBase = h - PAD.b, barTop = PAD.t + 6;
-    return <svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={detailTitle(algo)}>
+    return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={detailTitle(algo)}>
       <Axes yMin={yMin} yMax={yMax} h={h} ticks={3}/>
       {xs.map((px, i) => <rect key={i} x={x(px) - 2} width={4} y={barBase - (v[i] / vMax) * (barBase - barTop)} height={(v[i] / vMax) * (barBase - barTop)}
         fill={algo === "adaboost" ? ACCENT : SAGE} fillOpacity={.35}/>)}
@@ -229,7 +231,7 @@ function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; r
       <text x={PW - PAD.r} y={PAD.t + 4} textAnchor="end" className="reg-caption">
         {algo === "adaboost" ? `largest weight ${fmt(vMax, 4)} (uniform = ${fmt(1 / xs.length, 4)})` : `${v.filter((c) => c === 0).length} points left out of this tree (out-of-bag)`}
       </text>
-    </svg>;
+    </svg></LocalizedContent>;
   }
 
   if (algo === "rbf-network") {
@@ -237,12 +239,12 @@ function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; r
     const lo = Math.min(0, ...all), hi = Math.max(0, ...all), pad = (hi - lo) * .1 || 1;
     const { x, y } = scales(lo - pad, hi + pad, h);
     const units = stage.parts.length;
-    return <svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={`${units} Gaussian units scaled by their weights`}>
+    return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={`${units} Gaussian units scaled by their weights`}>
       <Axes yMin={lo - pad} yMax={hi + pad} h={h} ticks={3}/>
       <line x1={PAD.l} x2={PW - PAD.r} y1={y(0)} y2={y(0)} stroke="#d8d3c7"/>
       {stage.parts.map((part, j) => <path key={j} d={path(data.grid, part, x, y)} fill="none" stroke={j % 2 ? SLATE : ACCENT} strokeWidth={1.6} strokeOpacity={.85}/>)}
       {Array.from({ length: units }, (_, j) => (j + .5) / units).map((c, j) => <line key={j} x1={x(c)} x2={x(c)} y1={h - PAD.b} y2={h - PAD.b + 6} stroke={INK}/>)}
-    </svg>;
+    </svg></LocalizedContent>;
   }
 
   // Boosting: residuals before this round and the tree fitted to them (undo the learning rate).
@@ -251,14 +253,14 @@ function DetailPlot({ data, result, k, algo, params }: { data: RegressionData; r
   const tree = stage.parts[0].map((v) => v / lr);
   const lim = Math.max(.3, ...residuals.map(Math.abs), ...tree.map(Math.abs)) * 1.1;
   const { x, y } = scales(-lim, lim, h);
-  return <svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label="Residuals before this round and the tree fitted to them">
+  return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label="Residuals before this round and the tree fitted to them">
     <Axes yMin={-lim} yMax={lim} h={h} ticks={4}/>
     <line x1={PAD.l} x2={PW - PAD.r} y1={y(0)} y2={y(0)} stroke="#cfc8ba"/>
     {xs.map((px, i) => <line key={`s${i}`} x1={x(px)} x2={x(px)} y1={y(0)} y2={y(residuals[i])} stroke={MUTED} strokeOpacity={.5}/>)}
     {xs.map((px, i) => <circle key={i} cx={x(px)} cy={y(residuals[i])} r={2.6} fill={MUTED}/>)}
     <path d={path(data.grid, tree, x, y)} className="reg-curve reg-step"/>
     <text x={PW - PAD.r} y={PAD.t + 4} textAnchor="end" className="reg-caption">residual RMS {fmt(Math.sqrt(residuals.reduce((s, r) => s + r * r, 0) / residuals.length))}</text>
-  </svg>;
+  </svg></LocalizedContent>;
 }
 
 function ErrorPlot({ result, k }: { result: FitResult; k: number }) {
@@ -268,7 +270,7 @@ function ErrorPlot({ result, k }: { result: FitResult; k: number }) {
   const { y } = scales(lo, hi, h);
   const x = (i: number) => PAD.l + (n === 1 ? .5 : i / (n - 1)) * (PW - PAD.l - PAD.r);
   const line = (key: "train" | "test") => result.stages.map((s, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(s[key]).toFixed(1)}`).join("");
-  return <svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={`Train and test RMSE over ${n} stages`}>
+  return <LocalizedContent><svg className="reg-plot" viewBox={`0 0 ${PW} ${h}`} role="img" aria-label={`Train and test RMSE over ${n} stages`}>
     <g className="reg-axes">
       {[0, .5, 1].map((f) => { const v = lo + f * (hi - lo); return <g key={f}><line x1={PAD.l} x2={PW - PAD.r} y1={y(v)} y2={y(v)}/><text x={PAD.l - 6} y={y(v) + 4} textAnchor="end">{fmt(v, 2)}</text></g>; })}
       <text x={PAD.l} y={h - 8}>1</text><text x={PW - PAD.r} y={h - 8} textAnchor="end">{n}</text>
@@ -284,5 +286,5 @@ function ErrorPlot({ result, k }: { result: FitResult; k: number }) {
       <rect width={10} height={3} y={-4} fill={SAGE}/><text x={16}>train</text>
       <rect x={64} width={10} height={3} y={-4} fill={ACCENT}/><text x={80}>test</text>
     </g>
-  </svg>;
+  </svg></LocalizedContent>;
 }

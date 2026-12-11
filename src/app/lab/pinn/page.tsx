@@ -1,3 +1,4 @@
+import { LocalizedContent } from "@/lib/localized-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function PinnPage() {
   const formulas = Object.fromEntries(Object.entries(pinnFormulas).map(([id, f]) => [id, <Formula key={id} className="mlp-formula" latex={f.latex} label={f.label}/>])) as Record<PinnFormulaId, React.ReactNode>;
-  return <div className="page-wrap">
+  return <LocalizedContent><div className="page-wrap">
     <div className="detail-topline"><Link href="/lab" className="back-link"><ArrowLeft size={15}/> Laboratory</Link><ModeBadge mode="live-training"/></div>
     <div className="page-intro"><h1>Teach a network the equation, not just the data.</h1><p>Move from a static PDE field to a time-dependent acoustic wavefield, then compare the mechanics with a 1D inverse problem.</p></div>
     <div className="page-intro" style={{ marginTop: 24 }}><h2>2D acoustic wave equation · spatiotemporal PINN</h2><p>Generate a reference wavefield with finite differences, train a three-input PINN, and inspect wave propagation, source forcing, sponge damping and the composite physics loss.</p></div>
@@ -30,5 +31,5 @@ export default function PinnPage() {
     <div className="page-intro" style={{ marginTop: 36 }}><h2>1D damped oscillator · extrapolation and inverse problem</h2><p>Compare a data-only network with a physics-informed network, then recover an unknown damping coefficient from observations.</p></div>
     <PinnLab formulas={formulas}/>
     <div className="quiet-note" style={{ marginTop: 16 }}><strong>Numerical scope.</strong> The acoustic example uses a homogeneous constant-velocity medium, a Ricker source and a quadratic sponge layer; its independent reference is a second-order finite-difference simulation, not a field dataset. The Poisson and oscillator experiments remain available below. Derivative propagation and parameter gradients are hand-coded and checked against finite differences. These examples demonstrate PINN mechanics, not a production seismic solver.</div>
-  </div>;
+  </div></LocalizedContent>;
 }
