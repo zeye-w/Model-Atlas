@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, FastForward, Pause, Play, RotateCcw } from "lucide-react";
 import { HIDDEN, HIDDEN_RANGE, LAYER_RANGE, activations, evaluate, forward, makeDataset, makeNetwork, makePhases, phaseTextKey, sampleOrder, sgdStep, type Activation, type Network, type Phase, type Sample, type StepTrace } from "@/lib/mlp";
@@ -91,7 +93,7 @@ export function MlpLab({ phaseFormulas, phaseSummaries }: { phaseFormulas: Recor
 
   const shownNet = current.kind === "update" ? trace.after : trace.before;
 
-  return <div className="mlp-lab">
+  return <LocalizedContent><div className="mlp-lab">
     <section className="mlp-stage">
       <div className="mlp-stage-head">
         <ol className="mlp-phases" aria-label="Phases of one training step">
@@ -179,7 +181,7 @@ function Segmented<T extends string | number>({ label, options, value, onChange 
     <div className="mlp-segmented" role="group" aria-label={label} style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
       {options.map(([v, text]) => <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>{text}</button>)}
     </div>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 /** Log-scale bars of gradient norms for each weight layer: this step, and the mean of recent updates. */
@@ -191,7 +193,7 @@ function GradientBars({ current, recent }: { current: number[]; recent: number[]
   const show = (v: number) => (v === 0 ? "0" : v < .01 ? v.toExponential(1).replace("-", "−") : v.toFixed(3));
   const names = Array.from({ length: L }, (_, l) => (l === L - 1 ? `W${sup(l + 1)} → output` : l === 0 ? `W¹ input → h1` : `W${sup(l + 1)} h${l} → h${l + 1}`));
   const ratio = mean && mean[L - 1] > 0 ? mean[0] / mean[L - 1] : null;
-  return <div className="mlp-grads">
+  return <LocalizedContent><div className="mlp-grads">
     {names.map((name, l) => <div key={l} className="mlp-grad-row">
       <span className="mlp-grad-name">{name}</span>
       <div className="mlp-grad-track">
@@ -201,7 +203,7 @@ function GradientBars({ current, recent }: { current: number[]; recent: number[]
       <span className="mlp-grad-value">{show(current[l])}</span>
     </div>)}
     <p className="training-meta">Dark bar: this step. Light bar: mean of the last {recent.length || "—"} updates.{ratio !== null && L > 1 ? ` On average the first layer gets ${ratio < .01 ? ratio.toExponential(1).replace("-", "−") : (ratio * 100).toFixed(ratio < .1 ? 1 : 0) + "%"}${ratio < .01 ? "×" : ""} of the output layer's gradient.` : ""}</p>
-  </div>;
+  </div></LocalizedContent>;
 }
 const sup = (n: number) => String(n).replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]);
 
@@ -246,9 +248,9 @@ function PhaseNumbers({ trace, phase }: { trace: StepTrace; phase: Phase }) {
       }
     }
   })();
-  return <div className="mlp-numbers"><table><tbody>
+  return <LocalizedContent><div className="mlp-numbers"><table><tbody>
     {rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}
-  </tbody></table></div>;
+  </tbody></table></div></LocalizedContent>;
 }
 
 function DecisionMap({ net, data, sample }: { net: Network; data: Sample[]; sample: Sample }) {
@@ -263,26 +265,26 @@ function DecisionMap({ net, data, sample }: { net: Network; data: Sample[]; samp
     return out;
   }, [net]);
   const cell = size / N;
-  return <svg className="mlp-map" viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Predicted probability of class B across the input plane, with training points">
+  return <LocalizedContent><svg className="mlp-map" viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Predicted probability of class B across the input plane, with training points">
     {cells.map((c) => <rect key={`${c.x}-${c.y}`} x={c.x * cell} y={c.y * cell} width={cell + .5} height={cell + .5}
       fill={c.p >= .5 ? "#c96442" : "#5f7a96"} fillOpacity={.06 + .32 * Math.abs(c.p - .5) * 2}/>)}
     <line x1={size / 2} x2={size / 2} y1={0} y2={size} stroke="#d8d3c7"/><line y1={size / 2} y2={size / 2} x1={0} x2={size} stroke="#d8d3c7"/>
     {data.map((s, i) => <circle key={i} cx={toPx(s.x[0])} cy={size - toPx(s.x[1])} r={3.6}
       fill={s.y === 1 ? "#c96442" : "#5f7a96"} stroke="#fff" strokeWidth={1.1}/>)}
     <circle cx={toPx(sample.x[0])} cy={size - toPx(sample.x[1])} r={9} fill="none" stroke="#1f1e1c" strokeWidth={1.8} className="mlp-current"/>
-  </svg>;
+  </svg></LocalizedContent>;
 }
 
 function LossChart({ history }: { history: { loss: number }[] }) {
   const w = 300, h = 70, max = Math.max(...history.map((p) => p.loss), .01);
   const n = Math.max(2, history.length);
   const pts = history.map((p, i) => `${(i / (n - 1)) * w},${h - 4 - (p.loss / max) * (h - 10)}`).join(" ");
-  return <figure className="mlp-loss">
+  return <LocalizedContent><figure className="mlp-loss">
     <figcaption>Mean loss over all points, after each update</figcaption>
     <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`Mean loss history over ${history.length - 1} updates; latest ${history[history.length - 1].loss.toFixed(3)}`}>
       <line x1={0} x2={w} y1={h - 4} y2={h - 4} stroke="#e8e5dc"/>
       <polyline points={pts} fill="none" stroke="#c96442" strokeWidth={1.8} strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
       {(() => { const last = history.length - 1; return <circle cx={(last / (n - 1)) * w} cy={h - 4 - (history[last].loss / max) * (h - 10)} r={3} fill="#c96442"/>; })()}
     </svg>
-  </figure>;
+  </figure></LocalizedContent>;
 }
