@@ -1145,6 +1145,30 @@ export const localizedTextZh: Record<string, string> = {
   "ALGORITHM STRUCTURE": "算法结构",
   "Structure stages": "结构阶段",
   "Structure map": "结构示意图",
+
+  "Live multilayer perceptron structure": "实时多层感知机结构",
+  "Training step phases": "训练步骤阶段",
+  "Current sample and prediction": "当前样本与预测",
+  "Network configuration": "网络配置",
+  "Parameter update": "参数更新",
+  "forward": "前向",
+  "backward": "反向",
+  "Act.": "激活",
+  "Apply update": "应用更新",
+  "Next phase": "下一阶段",
+  "Input waveform": "输入波形",
+  "Convolution layer": "卷积层",
+  "First convolution feature maps": "第一层卷积特征图",
+  "Second convolution feature maps": "第二层卷积特征图",
+  "After max pooling · selected channel": "最大池化后 · 当前选定通道",
+  "Measured update": "实测更新",
+  "Initial weights": "初始权重",
+  "Token + position embedding X": "Token + 位置嵌入 X",
+  "Query Q": "Query Q",
+  "Key K": "Key K",
+  "Value V": "Value V",
+  "Weighted output O = A · V": "加权输出 O = A · V",
+  "conceptual structure diagram": "概念结构示意图",
 };
 
 const localizedProps = new Set([
@@ -1206,6 +1230,10 @@ function translateString(value: string, language: Language): string {
       [/^Epoch (\d+)$/, (m) => "第 " + m[1] + " 轮"],
 
       [/^STAGE (\d+)$/, (m) => "阶段 " + m[1]],
+
+      [/^(.+) conceptual structure diagram$/, (m) => m[1] + " 概念结构示意图"],
+      [/^Filter (\d+) activation map$/, (m) => "滤波器 " + m[1] + " 激活图"],
+      [/^Hidden layer (\d+)$/, (m) => "隐藏层 " + m[1]],
     ];
     for (const [pattern, render] of patterns) {
       const match = core.match(pattern);
