@@ -1113,6 +1113,38 @@ export const localizedTextZh: Record<string, string> = {
   "Each new tree fits the current loss gradient, and its scaled prediction is added to the ensemble.": "每棵新树都拟合当前损失梯度，其经过缩放的预测结果随后加入集成模型。",
   "Many trees are trained on bootstrap samples with randomized feature subsets; their predictions are aggregated.": "多棵树分别在 Bootstrap 样本和随机特征子集上训练，最后汇总各树的预测结果。",
   "A Gaussian kernel measures pairwise similarity; SMO finds support vectors that define a nonlinear maximum-margin boundary.": "高斯核函数用于衡量样本对之间的相似度；SMO 则寻找支持向量，以确定非线性最大间隔决策边界。",
+
+  "residual": "残差",
+  "Composite loss": "组合损失",
+  "weighted sum": "加权求和",
+  "majority vote": "多数投票",
+  "downsample": "下采样",
+  "predict": "预测",
+  "projections": "投影",
+  "output": "输出",
+  "Time-conditioned": "时间条件",
+  "noise predictor": "噪声预测器",
+  "linear output": "线性输出",
+  "RBF kernel": "RBF 核函数",
+  "Margin": "分类间隔",
+  "Sample weights": "样本权重",
+  "Weak tree": "弱学习器树",
+  "initial guess": "初始估计",
+  "Residuals": "残差",
+  "Tree 1": "树模型 1",
+  "fit residuals": "拟合残差",
+  "Next round": "下一轮",
+  "Bootstrap": "Bootstrap 抽样",
+  "sample data": "样本数据",
+  "average": "平均",
+  "Ordered stats": "有序统计",
+  "categorical data": "类别数据",
+  "Leaf values": "叶节点取值",
+  "regularized": "正则化",
+  "NETWORK": "神经网络",
+  "ALGORITHM STRUCTURE": "算法结构",
+  "Structure stages": "结构阶段",
+  "Structure map": "结构示意图",
 };
 
 const localizedProps = new Set([
@@ -1172,6 +1204,8 @@ function translateString(value: string, language: Language): string {
       [/^(\d+\.\d+) s$/, (m) => m[1] + " 秒"],
       [/^(\d+) class ([A-Z])$/, (m) => m[1] + " 个类别 " + m[2] + " 样本"],
       [/^Epoch (\d+)$/, (m) => "第 " + m[1] + " 轮"],
+
+      [/^STAGE (\d+)$/, (m) => "阶段 " + m[1]],
     ];
     for (const [pattern, render] of patterns) {
       const match = core.match(pattern);
