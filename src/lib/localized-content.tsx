@@ -1009,6 +1009,9 @@ export const localizedTextZh: Record<string, string> = {
   "class": "类别",
   "Softmax": "Softmax",
 
+
+  "leaves": "个叶节点",
+  "For scale, u″ and ku each swing through about ±400 here, so the residual is the small difference left when they nearly cancel. Between widely spaced collocation points the residual is unconstrained — try M = 8.": "作为量级参考，这里的 u″ 和 ku 都在约 ±400 之间变化，因此残差是两者接近抵消后留下的较小差值。在间距较大的配置点之间，残差不受直接约束——可以尝试将 M 调整为 8。",
 };
 
 const localizedProps = new Set([
