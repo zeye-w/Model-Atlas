@@ -995,6 +995,18 @@ export const localizedTextZh: Record<string, string> = {
   "· chosen": "· 已选中",
   "· no valid split": "· 无有效划分",
   "Bar height: impurity decrease I(parent) − (n": "柱高：不纯度下降量 I(parent) − (n",
+
+  "With sigmoid and several layers, the first layer's gradient is only a few percent of the output layer's or less, and the network usually fails to learn XOR within 40 epochs. Switch to tanh or ReLU and compare the gradient bars.": "当使用 sigmoid 且网络包含多个隐藏层时，第一层的梯度通常只有输出层的几个百分点甚至更低，网络往往无法在 40 个 Epoch 内学会 XOR。可以切换为 tanh 或 ReLU，并比较各层梯度柱状图。",
+  "Sigmoid's slope is at most 0.25, so even one hidden layer learns several times more slowly than tanh here.": "Sigmoid 的最大斜率只有 0.25，因此即使只有一个隐藏层，其学习速度也会比 tanh 慢数倍。",
+  "ReLU learns this task fastest, but with several layers an unlucky seed can leave units dead (always zero), stalling training.": "ReLU 在该任务上的学习速度最快，但当网络包含多个隐藏层时，不利的随机种子可能导致部分神经元死亡（输出始终为零），使训练停滞。",
+  "With only 2 hidden units, training can get stuck on XOR for some seeds — try seed 4.": "当隐藏层只有 2 个神经元时，部分随机种子可能导致 XOR 训练陷入局部停滞，可以尝试随机种子 4。",
+  "Try 3 layers with sigmoid to see vanishing gradients.": "尝试使用 3 层隐藏层和 sigmoid，观察梯度消失现象。",
+  "x: 0 → 1": "x：0 → 1",
+  "y = 0": "y = 0",
+  "y = 1": "y = 1",
+  "The residual is evaluated using exact network derivatives; only the marked collocation locations are directly penalised during training.": "残差使用网络的精确导数计算；训练时仅在标记的配置点位置直接施加惩罚。",
+  "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise. The step favours trees; the smooth wave favours radial basis functions.": "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise。阶跃部分更有利于树模型，而平滑波形更适合径向基函数。",
+  "class": "类别",
 };
 
 const localizedProps = new Set([
@@ -1050,6 +1062,10 @@ function translateString(value: string, language: Language): string {
       [/^Here μ = 4 and k = 400 \(δ = 2, ω₀ = 20\), λ₀ = 0\.1\. The residual needs u′ and u″ of the network with respect to its input t; they are carried through every layer alongside the values:$/, () => "这里 μ = 4、k = 400（δ = 2，ω₀ = 20）、λ₀ = 0.1。残差需要计算网络输出相对于输入 t 的一阶导数 u′ 和二阶导数 u″；这些导数会与网络数值一起逐层传播："],
       [/^\. Residual is evaluated using exact network derivatives; only the marked collocation locations are directly penalised during training\.$/, () => "。残差使用网络的精确导数计算；训练时仅在标记的配置点位置直接施加惩罚。"],
       [/^Step (\d+) of (\d+)$/, (m) => "第 " + m[1] + " / " + m[2] + " 步"],
+
+      [/^(\d+\.\d+) s$/, (m) => m[1] + " 秒"],
+      [/^(\d+) class ([A-Z])$/, (m) => m[1] + " 个类别 " + m[2] + " 样本"],
+      [/^Epoch (\d+)$/, (m) => "第 " + m[1] + " 轮"],
     ];
     for (const [pattern, render] of patterns) {
       const match = core.match(pattern);
