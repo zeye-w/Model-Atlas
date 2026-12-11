@@ -164,7 +164,7 @@ export function MlpLab({ phaseFormulas, phaseSummaries }: { phaseFormulas: Recor
         <p className="training-meta">{hint(config)} Changing the network or seed starts fresh. “Finish epoch” applies the rest of this epoch without animation, using exactly the same computation.</p>
       </section>
     </aside>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 /** Guidance backed by measurements on this dataset (see tests/mlp.test.ts). */
@@ -181,7 +181,7 @@ function Segmented<T extends string | number>({ label, options, value, onChange 
     <div className="mlp-segmented" role="group" aria-label={label} style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
       {options.map(([v, text]) => <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)}>{text}</button>)}
     </div>
-  </div></LocalizedContent>;
+  </div>;
 }
 
 /** Log-scale bars of gradient norms for each weight layer: this step, and the mean of recent updates. */
