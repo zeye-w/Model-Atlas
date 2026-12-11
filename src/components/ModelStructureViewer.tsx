@@ -310,7 +310,7 @@ function CatBoostGraphic() {
 export function ModelStructureViewer({ slug, name, color, architecture, compact = false }: Props) {
   const spec = getModelStructureSpec(slug);
   const [active, setActive] = useState(0);
-  if (!spec) return <LocalizedContent><div className="msv-fallback">Structure diagram is being prepared for this model.</div>;
+  if (!spec) return <LocalizedContent><div className="msv-fallback">Structure diagram is being prepared for this model.</div></LocalizedContent>;
   const stage = Math.min(active, architecture.length - 1);
   const graphic = (() => {
     switch (spec.kind) {
@@ -331,7 +331,7 @@ export function ModelStructureViewer({ slug, name, color, architecture, compact 
     }
   })();
 
-  return <div className={"model-structure-viewer" + (compact ? " msv-compact" : "")} style={{ "--msv-accent": color } as CSSProperties}>
+  return <LocalizedContent><div className={"model-structure-viewer" + (compact ? " msv-compact" : "")} style={{ "--msv-accent": color } as CSSProperties}>
     {!compact && <div className="msv-heading">
       <div><span className="msv-eyebrow">{spec.eyebrow}</span><h3>{name} · structure map</h3><p>{spec.summary}</p></div>
       <span className="msv-concept-tag">Conceptual structure</span>
