@@ -72,3 +72,32 @@ testCase("unknown text and mathematical notation remain unchanged", () => {
   assert.equal(translateLabText("An untranslated diagnostic string.", "zh"), "An untranslated diagnostic string.");
   assert.equal(translateLabText("uₜₜ + 2σuₜ − c²∇²u = s", "zh"), "uₜₜ + 2σuₜ − c²∇²u = s");
 });
+
+testCase("strings assembled at render time are translated", () => {
+  const cases: [string, string][] = [
+    ["STAGE 01 / 08", "阶段 01 / 08"],
+    [" · structure map", " · 结构示意图"],
+    ["of 6,000", "共 6,000"],
+    ["FDTD reference · t = 0.120", "FDTD 参考解 · t = 0.120"],
+    ["Neuron 3: 0.12345", "神经元 3：0.12345"],
+    ["PINN 预测 wavefield", "PINN 预测 波场"],
+    ["解析解 heatmap", "解析解 热力图"],
+    ["8 Gaussian units scaled by their weights", "8 个按权重缩放的高斯单元"],
+    ["AdaBoost after stage 3: train RMSE 0.100, test RMSE 0.200", "AdaBoost 第 3 阶段：训练集 RMSE 0.100，测试集 RMSE 0.200"],
+    [" (Euclidean)", "（欧氏距离）"],
+    [" · Gradient: ", " · 梯度："],
+    [" distances in total", " 个距离"],
+  ];
+  for (const [source, expected] of cases) assert.equal(translateLabText(source, "zh"), expected);
+});
+
+testCase("every catalogue key is reachable through translateLabText", () => {
+  for (const [source, target] of Object.entries(localizedTextZh)) {
+    assert.equal(translateLabText(source, "zh").trim(), target.trim(), "unreachable catalogue key: " + JSON.stringify(source));
+  }
+});
+
+testCase("cached translations still respect the active language", () => {
+  assert.equal(translateLabText("Training controls", "zh"), "训练控制");
+  assert.equal(translateLabText("Training controls", "en"), "Training controls");
+});

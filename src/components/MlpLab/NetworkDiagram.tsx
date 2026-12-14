@@ -28,7 +28,7 @@ function Edge({ from, to, weight, gradient, deltaWeight, flow, flowColor, revers
   return <LocalizedContent><g>
     <line className="mlp-edge" x1={from.x} y1={from.y} x2={to.x} y2={to.y}
       stroke={weight >= 0 ? POS : NEG} strokeOpacity={.18 + .42 * Math.min(1, Math.abs(weight))} style={{ strokeWidth: width }}>
-      <title>{"Weight: " + fmt(weight, 5) + " · Gradient: " + fmt(gradient, 5) + " · Update Δw: " + fmt(deltaWeight, 5)}</title>
+      <title>{"Weight: "}{fmt(weight, 5)}{" · Gradient: "}{fmt(gradient, 5)}{" · Update Δw: "}{fmt(deltaWeight, 5)}</title>
     </line>
     {flow && <line key={run} className="mlp-flow" x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={flowColor}
       pathLength={100} style={{ animationDelay: `${delay}ms` }}/>}

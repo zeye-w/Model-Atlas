@@ -8,8 +8,9 @@ export function Theory({ open, formulas }: { open: (workspace: number) => void; 
     {cnnLessons.map(({ title, symbols, explanation, example, workspace }, i) => <details className="cnn-card" key={title}>
       <summary>{title}</summary>
       {formulas[i]}
-      <p>{symbols}</p><p>{explanation}</p><p>{example}</p>
-      <button onClick={() => open(workspace)}>{workspace ? "打开训练台" : "打开卷积探索器"}</button>
+      {/* Lesson bodies are written in Chinese only; mark them so English-mode readers pronounce them correctly. */}
+      <p lang="zh">{symbols}</p><p lang="zh">{explanation}</p><p lang="zh">{example}</p>
+      <button onClick={() => open(workspace)}>{workspace ? "Open training bench" : "Open convolution explorer"}</button>
     </details>)}
   </div></LocalizedContent>;
 }

@@ -1008,13 +1008,15 @@ export const localizedTextZh: Record<string, string> = {
   "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise. The step favours trees; the smooth wave favours radial basis functions.": "y = 0.9 sin(2π·1.15x) + 0.55·[x > 0.62] + 0.25x + noise。阶跃部分更有利于树模型，而平滑波形更适合径向基函数。",
   "class": "类别",
   "Softmax": "Softmax",
-  "STAGE": "阶段",
+  "· structure map": "· 结构示意图",
+  "distances in total": "个距离",
+  "Open training bench": "打开训练台",
+  "Open convolution explorer": "打开卷积探索器",
 
 
   "leaves": "个叶节点",
   "For scale, u″ and ku each swing through about ±400 here, so the residual is the small difference left when they nearly cancel. Between widely spaced collocation points the residual is unconstrained — try M = 8.": "作为量级参考，这里的 u″ 和 ku 都在约 ±400 之间变化，因此残差是两者接近抵消后留下的较小差值。在间距较大的配置点之间，残差不受直接约束——可以尝试将 M 调整为 8。",
 
-  " · structure map": " · 结构示意图",
   "LINEAR MAPPING": "线性映射",
   "LOCAL NEIGHBOURHOOD": "局部邻域",
   "RECURSIVE PARTITIONING": "递归划分",
@@ -1181,61 +1183,79 @@ const localizedArrayProps = new Set([
   "options", "labels", "names", "architecture", "descriptions", "items", "steps", "phaseSummaries",
 ]);
 
+const patterns: [RegExp, (match: RegExpMatchArray) => string][] = [
+  [/^Step (\d+) of (\d+)$/, (m) => "第 " + m[1] + " / " + m[2] + " 步"],
+  [/^Step (\d+)$/, (m) => "第 " + m[1] + " 步"],
+  [/^Epoch (\d+)$/, (m) => "第 " + m[1] + " 轮"],
+  [/^Layer (\d+) weights$/, (m) => "第 " + m[1] + " 层权重"],
+  [/^Hidden (\d+)$/, (m) => "隐藏层 " + m[1]],
+  [/^Series (\d+)$/, (m) => "序列 " + m[1]],
+  [/^Class ([A-Z0-9−+-]+)$/, (m) => "类别 " + m[1]],
+  [/^class ([A-Z0-9−+-]+)$/, (m) => "类别 " + m[1]],
+  [/^(\d+) samples$/, (m) => m[1] + " 个样本"],
+  [/^(\d+) observations on (.+)$/, (m) => m[1] + " 个观测样本，范围 " + m[2]],
+  [/^Training stopped: (.+)$/, (m) => "训练已停止：" + m[1]],
+  [/^Layer (\d+)$/, (m) => "第 " + m[1] + " 层"],
+  [/^Train and test RMSE over (\d+) stages$/, (m) => "训练集与测试集 RMSE（" + m[1] + " 个阶段）"],
+  [/^Feature plane divided into (\d+) regions by (\d+) splits$/, (m) => "特征平面经 " + m[2] + " 次划分后形成 " + m[1] + " 个区域"],
+  [/^Impurity decrease for each threshold on (.+)$/, (m) => "特征 " + m[1] + " 各候选阈值的不纯度下降量"],
+  [/^Arc thickness is how much “(.+)” attends to each word\.$/, (m) => "连线粗细表示“" + m[1] + "”分配给各个词的注意力权重。"],
+  [/^Hidden layer (\d+)$/, (m) => "隐藏层 " + m[1]],
+  [/^Weighted sum · layer (\d+)$/, (m) => "加权求和 · 第 " + m[1] + " 层"],
+  [/^Activation · layer (\d+)$/, (m) => "激活函数 · 第 " + m[1] + " 层"],
+  [/^Backpropagate · layer (\d+)$/, (m) => "反向传播 · 第 " + m[1] + " 层"],
+  [/^Regions after (\d+) splits?$/, (m) => "经过 " + m[1] + " 次划分后的区域"],
+  [/^(.+): the fitted curve$/, (m) => m[1] + "：拟合曲线"],
+  [/^(.+) settings$/, (m) => m[1] + " 参数设置"],
+  [/^No splits yet: a single leaf predicts the majority class ([A-Z]) for every point\. Root (Gini|entropy) (.+)\.$/, (m) => "尚未进行划分：单个叶节点会将多数类别 " + m[1] + " 预测为所有样本的类别。根节点 " + (m[2] === "Gini" ? "Gini 不纯度" : "信息熵") + " 为 " + m[3] + "。"],
+  [/^Split (\d+): node #(\d+) \(depth (\d+), (\d+) points, (Gini|entropy) (.+)\) on (.+) ≤ (.+)\. Left (\d+) points \((Gini|entropy) (.+)\), right (\d+) \((Gini|entropy) (.+)\); impurity decrease (.+)\.$/, (m) => "第 " + m[1] + " 次划分：节点 #" + m[2] + "（深度 " + m[3] + "，" + m[4] + " 个样本，" + (m[5] === "Gini" ? "Gini 不纯度" : "信息熵") + " " + m[6] + "），划分条件为 " + m[7] + " ≤ " + m[8] + "。左侧 " + m[9] + " 个样本（" + (m[10] === "Gini" ? "Gini 不纯度" : "信息熵") + " " + m[11] + "），右侧 " + m[12] + " 个样本（" + (m[13] === "Gini" ? "Gini 不纯度" : "信息熵") + " " + m[14] + "）；不纯度下降量为 " + m[15] + "。"],
+  [/^· best (.+) at (.+)$/, (m) => "· 最优增益 " + m[1] + "，阈值 " + m[2]],
+  [/^μ settled at (.+), close to the true (.+)\. With data everywhere both networks fit the curve; only the PINN also explains it with the equation, which is what yields the parameter\.$/, (m) => "μ 最终收敛至 " + m[1] + "，接近真实值 " + m[2] + "。当整个区间都有观测数据时，两个网络都能拟合曲线；但只有 PINN 同时利用控制方程解释曲线，从而恢复物理参数。"],
+  [/^μ ended at (.+)\. Try another seed or more collocation points; inverse problems are sensitive to how the losses are balanced\.$/, (m) => "μ 最终为 " + m[1] + "。可以尝试其他随机种子或增加配置点数量；反问题对不同损失项之间的权重平衡较为敏感。"],
+  [/^μ is now (.+)\. Early on the network is still a poor fit, so the μ that best explains it can overshoot before coming back\.$/, (m) => "当前 μ 为 " + m[1] + "。训练初期网络尚未充分拟合，因此最能解释当前结果的 μ 可能先发生过冲，随后再逐渐回归。"],
+  [/^Inside the window both fit the data\. Beyond it the data-only network has no information and drifts, while the PINN follows the oscillation: its error over \[0, 1\] is (.+)× smaller\.$/, (m) => "在观测窗口内，两个网络都能拟合数据；在窗口之外，纯数据网络缺乏信息约束，预测逐渐偏离，而 PINN 能够跟随振荡变化，其在 [0, 1] 区间内的误差小 " + m[1] + " 倍。"],
+  [/^Here μ = 4 and k = 400 \(δ = 2, ω₀ = 20\), λ₀ = 0\.1\. The residual needs u′ and u″ of the network with respect to its input t; they are carried through every layer alongside the values:$/, () => "这里 μ = 4、k = 400（δ = 2，ω₀ = 20）、λ₀ = 0.1。残差需要计算网络输出相对于输入 t 的一阶导数 u′ 和二阶导数 u″；这些导数会与网络数值一起逐层传播："],
+  [/^\. Residual is evaluated using exact network derivatives; only the marked collocation locations are directly penalised during training\.$/, () => "。残差使用网络的精确导数计算；训练时仅在标记的配置点位置直接施加惩罚。"],
+  [/^(\d+\.\d+) s$/, (m) => m[1] + " 秒"],
+  [/^(\d+) class ([A-Z])$/, (m) => m[1] + " 个类别 " + m[2] + " 样本"],
+  [/^STAGE (\d+) \/ (\d+)$/, (m) => "阶段 " + m[1] + " / " + m[2]],
+  [/^(.+) conceptual structure diagram$/, (m) => m[1] + " 概念结构示意图"],
+  [/^Filter (\d+) activation map$/, (m) => "滤波器 " + m[1] + " 激活图"],
+  [/^of ([\d,]+)$/, (m) => "共 " + m[1]],
+  [/^FDTD reference · t = (.+)$/, (m) => "FDTD 参考解 · t = " + m[1]],
+  [/^Neuron (\d+): (.+)$/, (m) => "神经元 " + m[1] + "：" + m[2]],
+  [/^(.+) wavefield$/, (m) => m[1] + " 波场"],
+  [/^(.+) heatmap$/, (m) => m[1] + " 热力图"],
+  [/^(\d+) Gaussian units scaled by their weights$/, (m) => m[1] + " 个按权重缩放的高斯单元"],
+  [/^(.+) after stage (\d+): train RMSE (.+), test RMSE (.+)$/, (m) => m[1] + " 第 " + m[2] + " 阶段：训练集 RMSE " + m[3] + "，测试集 RMSE " + m[4]],
+];
+
+// Lookup key with outer whitespace trimmed and inner runs collapsed, so keys such as " · Gradient: " still match.
+const normalizeKey = (value: string) => value.trim().replace(/\s+/g, " ");
+const catalogueZh = new Map(Object.entries(localizedTextZh).map(([key, value]) => [normalizeKey(key), value.trim()]));
+
+// Live labs re-render every training step, so cache each string's Chinese rendering.
+const translatedZh = new Map<string, string>();
+
 function translateString(value: string, language: Language): string {
   if (language !== "zh") return value;
+  const cached = translatedZh.get(value);
+  if (cached !== undefined) return cached;
+  const result = translateUncached(value);
+  if (translatedZh.size > 5000) translatedZh.clear();
+  translatedZh.set(value, result);
+  return result;
+}
+
+function translateUncached(value: string): string {
+  const exact = localizedTextZh[value];
+  if (exact) return exact;
   const leading = value.match(/^\s*/)?.[0] ?? "";
   const trailing = value.match(/\s*$/)?.[0] ?? "";
-  const core = value.slice(leading.length, value.length - trailing.length).replace(/\s+/g, " ");
+  const core = normalizeKey(value);
   if (!core) return value;
-  let translated = localizedTextZh[core];
+  let translated = catalogueZh.get(core);
   if (!translated) {
-    const patterns: [RegExp, (match: RegExpMatchArray) => string][] = [
-      [/^Step (\d+) of (\d+)$/, (m) => "第 " + m[1] + " / " + m[2] + " 步"],
-      [/^Step (\d+)$/, (m) => "第 " + m[1] + " 步"],
-      [/^Epoch (\d+)$/, (m) => "第 " + m[1] + " 轮"],
-      [/^Layer (\d+) weights$/, (m) => "第 " + m[1] + " 层权重"],
-      [/^Hidden (\d+)$/, (m) => "隐藏层 " + m[1]],
-      [/^Series (\d+)$/, (m) => "序列 " + m[1]],
-      [/^Class ([A-Z0-9−+-]+)$/, (m) => "类别 " + m[1]],
-      [/^class ([A-Z0-9−+-]+)$/, (m) => "类别 " + m[1]],
-      [/^(\d+) samples$/, (m) => m[1] + " 个样本"],
-      [/^(\d+) observations on (.+)$/, (m) => m[1] + " 个观测样本，范围 " + m[2]],
-      [/^Training stopped: (.+)$/, (m) => "训练已停止：" + m[1]],
-      [/^Layer (\d+)$/, (m) => "第 " + m[1] + " 层"],
-      [/^Train and test RMSE over (\d+) stages$/, (m) => "训练集与测试集 RMSE（" + m[1] + " 个阶段）"],
-      [/^Feature plane divided into (\d+) regions by (\d+) splits$/, (m) => "特征平面经 " + m[2] + " 次划分后形成 " + m[1] + " 个区域"],
-      [/^Impurity decrease for each threshold on (.+)$/, (m) => "特征 " + m[1] + " 各候选阈值的不纯度下降量"],
-      [/^Arc thickness is how much “(.+)” attends to each word\.$/, (m) => "连线粗细表示“" + m[1] + "”分配给各个词的注意力权重。"],
-      [/^Step (\d+) of (\d+)$/, (m) => "第 " + m[1] + " / " + m[2] + " 步"],
-      [/^Hidden layer (\d+)$/, (m) => "隐藏层 " + m[1]],
-
-      [/^Weighted sum · layer (\d+)$/, (m) => "加权求和 · 第 " + m[1] + " 层"],
-      [/^Activation · layer (\d+)$/, (m) => "激活函数 · 第 " + m[1] + " 层"],
-      [/^Backpropagate · layer (\d+)$/, (m) => "反向传播 · 第 " + m[1] + " 层"],
-      [/^Regions after (\d+) splits?$/, (m) => "经过 " + m[1] + " 次划分后的区域"],
-      [/^(.+): the fitted curve$/, (m) => m[1] + "：拟合曲线"],
-      [/^(.+) settings$/, (m) => m[1] + " 参数设置"],
-      [/^No splits yet: a single leaf predicts the majority class ([A-Z]) for every point\. Root (Gini|entropy) (.+)\.$/, (m) => "尚未进行划分：单个叶节点会将多数类别 " + m[1] + " 预测为所有样本的类别。根节点 " + (m[2] === "Gini" ? "Gini 不纯度" : "信息熵") + " 为 " + m[3] + "。"],
-      [/^Split (\d+): node #(\d+) \(depth (\d+), (\d+) points, (Gini|entropy) (.+)\) on (.+) ≤ (.+)\. Left (\d+) points \((Gini|entropy) (.+)\), right (\d+) \((Gini|entropy) (.+)\); impurity decrease (.+)\.$/, (m) => "第 " + m[1] + " 次划分：节点 #" + m[2] + "（深度 " + m[3] + "，" + m[4] + " 个样本，" + (m[5] === "Gini" ? "Gini 不纯度" : "信息熵") + " " + m[6] + "），划分条件为 " + m[7] + " ≤ " + m[8] + "。左侧 " + m[9] + " 个样本（" + (m[10] === "Gini" ? "Gini 不纯度" : "信息熵") + " " + m[11] + "），右侧 " + m[12] + " 个样本（" + (m[13] === "Gini" ? "Gini 不纯度" : "信息熵") + " " + m[14] + "）；不纯度下降量为 " + m[15] + "。"],
-      [/^· best (.+) at (.+)$/, (m) => "· 最优增益 " + m[1] + "，阈值 " + m[2]],
-      [/^μ settled at (.+), close to the true (.+)\. With data everywhere both networks fit the curve; only the PINN also explains it with the equation, which is what yields the parameter\.$/, (m) => "μ 最终收敛至 " + m[1] + "，接近真实值 " + m[2] + "。当整个区间都有观测数据时，两个网络都能拟合曲线；但只有 PINN 同时利用控制方程解释曲线，从而恢复物理参数。"],
-      [/^μ ended at (.+)\. Try another seed or more collocation points; inverse problems are sensitive to how the losses are balanced\.$/, (m) => "μ 最终为 " + m[1] + "。可以尝试其他随机种子或增加配置点数量；反问题对不同损失项之间的权重平衡较为敏感。"],
-      [/^μ is now (.+)\. Early on the network is still a poor fit, so the μ that best explains it can overshoot before coming back\.$/, (m) => "当前 μ 为 " + m[1] + "。训练初期网络尚未充分拟合，因此最能解释当前结果的 μ 可能先发生过冲，随后再逐渐回归。"],
-      [/^Inside the window both fit the data\. Beyond it the data-only network has no information and drifts, while the PINN follows the oscillation: its error over \[0, 1\] is (.+)× smaller\.$/, (m) => "在观测窗口内，两个网络都能拟合数据；在窗口之外，纯数据网络缺乏信息约束，预测逐渐偏离，而 PINN 能够跟随振荡变化，其在 [0, 1] 区间内的误差小 " + m[1] + " 倍。"],
-      [/^Here μ = 4 and k = 400 \(δ = 2, ω₀ = 20\), λ₀ = 0\.1\. The residual needs u′ and u″ of the network with respect to its input t; they are carried through every layer alongside the values:$/, () => "这里 μ = 4、k = 400（δ = 2，ω₀ = 20）、λ₀ = 0.1。残差需要计算网络输出相对于输入 t 的一阶导数 u′ 和二阶导数 u″；这些导数会与网络数值一起逐层传播："],
-      [/^\. Residual is evaluated using exact network derivatives; only the marked collocation locations are directly penalised during training\.$/, () => "。残差使用网络的精确导数计算；训练时仅在标记的配置点位置直接施加惩罚。"],
-      [/^Step (\d+) of (\d+)$/, (m) => "第 " + m[1] + " / " + m[2] + " 步"],
-
-      [/^(\d+\.\d+) s$/, (m) => m[1] + " 秒"],
-      [/^(\d+) class ([A-Z])$/, (m) => m[1] + " 个类别 " + m[2] + " 样本"],
-      [/^Epoch (\d+)$/, (m) => "第 " + m[1] + " 轮"],
-
-      [/^STAGE (\d+)$/, (m) => "阶段 " + m[1]],
-
-      [/^(.+) conceptual structure diagram$/, (m) => m[1] + " 概念结构示意图"],
-      [/^Filter (\d+) activation map$/, (m) => "滤波器 " + m[1] + " 激活图"],
-      [/^Hidden layer (\d+)$/, (m) => "隐藏层 " + m[1]],
-    ];
     for (const [pattern, render] of patterns) {
       const match = core.match(pattern);
       if (match) { translated = render(match); break; }
