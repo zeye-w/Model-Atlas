@@ -890,7 +890,7 @@ export const localizedTextZh: Record<string, string> = {
   "Laboratory": "实验室",
   "Watch gradient descent learn.": "观察梯度下降如何学习。",
   "Move the learning rate, adjust noise or step through optimization. This experiment computes an actual linear regression model entirely in your browser, with a fixed seed for reproducibility.": "调整学习率和噪声，或逐步执行优化过程。本实验会在浏览器中实际计算线性回归模型，并使用固定随机种子确保结果可复现。",
-  "Scientific note.": "科学说明。",
+  "Scientific note.": "科学说明：",
   "this educational experiment uses a synthetic one-feature dataset and full-batch gradient descent. It does not establish generalization to real data; subsequent labs will add held-out evaluation and matched model comparisons.": "本教学实验使用单特征合成数据集和全批量梯度下降。实验结果不能证明模型能够泛化到真实数据；后续实验室将增加留出集评估和条件一致的模型比较。",
   "Inside one training step.": "深入观察一次训练步骤。",
   "A small network learns the XOR pattern. Step through how a single example flows forward, how its error flows back layer by layer, and how every weight moves — then add layers and change the activation to see gradients vanish.": "一个小型神经网络正在学习 XOR 模式。逐步观察单个样本如何向前传播、误差如何逐层反向传播，以及每个权重如何更新；随后增加网络层数并切换激活函数，观察梯度消失现象。",
@@ -937,10 +937,11 @@ export const localizedTextZh: Record<string, string> = {
   "Data noise": "数据噪声",
   "One step": "单步执行",
   "Reset parameters": "重置参数",
-  "Maximum:": "最大值：",
+  "steps": "步",
+  "Maximum:": "最大迭代步数：",
   "· Dataset:": "· 数据集：",
   "· Seed:": "· 随机种子：",
-  "Mathematical inspector": "数学过程检查器",
+  "Mathematical inspector": "数学计算解析",
   "Mean squared error objective": "均方误差目标函数",
   "Loss (MSE)": "损失（MSE）",
   "∂L/∂w": "∂L/∂w",
@@ -1221,6 +1222,8 @@ const localizedArrayProps = new Set([
 ]);
 
 const patterns: [RegExp, (match: RegExpMatchArray) => string][] = [
+  [/^Scatter plot of (\d+) synthetic observations and fitted line at step (\d+)\. Current weight (.+), bias (.+)\.$/, (m) => m[1] + " 个合成观测样本与第 " + m[2] + " 步拟合直线的散点图。当前权重 " + m[3] + "，偏置 " + m[4] + "。"],
+  [/^Loss history with (\d+) recorded steps\. Latest mean squared error (.+)\.$/, (m) => "记录了 " + m[1] + " 步的损失历史。最新均方误差 " + m[2] + "。"],
   [/^Step (\d+) of (\d+)$/, (m) => "第 " + m[1] + " / " + m[2] + " 步"],
   [/^Step (\d+)$/, (m) => "第 " + m[1] + " 步"],
   [/^Epoch (\d+)$/, (m) => "第 " + m[1] + " 轮"],
