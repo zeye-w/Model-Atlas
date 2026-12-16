@@ -1,8 +1,9 @@
 "use client";
 
-import { LocalizedContent } from "@/lib/localized-content";
+import { LocalizedContent, translateLabText } from "@/lib/localized-content";
 
 import { useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 import type { CSSProperties, ReactNode } from "react";
 import { getModelStructureSpec } from "@/lib/model-structure";
 
@@ -308,6 +309,7 @@ function CatBoostGraphic() {
 }
 
 export function ModelStructureViewer({ slug, name, color, architecture, compact = false }: Props) {
+  const { language } = useLanguage();
   const spec = getModelStructureSpec(slug);
   const [active, setActive] = useState(0);
   if (!spec) return <LocalizedContent><div className="msv-fallback">Structure diagram is being prepared for this model.</div></LocalizedContent>;
@@ -333,7 +335,7 @@ export function ModelStructureViewer({ slug, name, color, architecture, compact 
 
   return <LocalizedContent><div className={"model-structure-viewer" + (compact ? " msv-compact" : "")} style={{ "--msv-accent": color } as CSSProperties}>
     {!compact && <div className="msv-heading">
-      <div><span className="msv-eyebrow">{spec.eyebrow}</span><h3>{name} · structure map</h3><p>{spec.summary}</p></div>
+      <div><span className="msv-eyebrow">{spec.eyebrow}</span><h3>{translateLabText(name, language)} · {language === "zh" ? "结构示意图" : "structure map"}</h3><p>{spec.summary}</p></div>
       <span className="msv-concept-tag">Conceptual structure</span>
     </div>}
     <div className="msv-canvas">
