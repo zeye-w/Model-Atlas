@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useMemo, useState } from "react";
 import { Download, FlaskConical, RotateCcw } from "lucide-react";
 import {
@@ -72,7 +74,7 @@ export function RbfSvmLab() {
 
   const currentDataset = DATASETS.find((item) => item.value === dataset)!;
 
-  return <div className="rbf-lab">
+  return <LocalizedContent><div className="rbf-lab">
     <div className="rbf-tabs" role="tablist" aria-label="RBF-SVM laboratory sections">
       <button type="button" role="tab" aria-selected={tab === "experiment"} className={tab === "experiment" ? "active" : ""} onClick={() => setTab("experiment")}>Experiment</button>
       <button type="button" role="tab" aria-selected={tab === "theory"} className={tab === "theory" ? "active" : ""} onClick={() => setTab("theory")}>Theory & mathematics</button>
@@ -166,31 +168,31 @@ export function RbfSvmLab() {
         </aside>
       </div>
     </> : <Theory/>}
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function Metric({ label, value }: { label: string; value: string }) {
-  return <div className="rbf-metric"><strong>{value}</strong><span>{label}</span></div>;
+  return <LocalizedContent><div className="rbf-metric"><strong>{value}</strong><span>{label}</span></div></LocalizedContent>;
 }
 
 function RangeField({ label, value, min, max, step, onChange, format }: {
   label: string; value: number; min: number; max: number; step: number; onChange: (value: number) => void; format: (value: number) => string;
 }) {
-  return <label className="rbf-range">
+  return <LocalizedContent><label className="rbf-range">
     <span>{label}<output>{format(value)}</output></span>
     <input type="range" min={min} max={max} step={step} value={value} onChange={(event) => onChange(Number(event.target.value))}/>
-  </label>;
+  </label></LocalizedContent>;
 }
 
 function ComparisonCard({ title, metric, supportCount, detail }: {
   title: string; metric: ReturnType<typeof evaluateSvm>; supportCount: number; detail: string;
 }) {
-  return <div className="rbf-comparison-card">
+  return <LocalizedContent><div className="rbf-comparison-card">
     <div><h3>{title}</h3><span>{detail}</span></div>
     <strong>{(metric.accuracy * 100).toFixed(1)}%</strong>
     <small>Held-out accuracy</small>
     <div className="rbf-comparison-footer"><span>F1 {metric.f1.toFixed(3)}</span><span>{supportCount} support vectors</span></div>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function DecisionMap({ model, train, test, supportIds }: {
@@ -219,7 +221,7 @@ function DecisionMap({ model, train, test, supportIds }: {
   const py = (value: number) => ((LIMIT - value) / (2 * LIMIT)) * SIZE;
   const cellSize = SIZE / (GRID - 1);
 
-  return <div className="rbf-map-wrap">
+  return <LocalizedContent><div className="rbf-map-wrap">
     <svg className="rbf-map" viewBox={"0 0 " + SIZE + " " + SIZE} role="img" aria-label="SVM decision regions, margin contours, training samples, test samples and support vectors">
       <rect width={SIZE} height={SIZE} fill="#fbfaf7"/>
       {plot.cells.map((cell, index) => <rect key={index} x={cell.x * cellSize} y={cell.y * cellSize} width={cellSize + 0.5} height={cellSize + 0.5}
@@ -241,7 +243,7 @@ function DecisionMap({ model, train, test, supportIds }: {
       <text x="10" y={SIZE - 10} className="rbf-axis-label">−1 region</text>
     </svg>
     <div className="rbf-axis-foot"><span>−1.5</span><span>Feature x₁</span><span>+1.5</span></div>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function decisionAt(model: SvmModel, x: number, y: number) {
@@ -294,7 +296,7 @@ function Theory() {
     { title: "4. Sequential Minimal Optimization", term: "SMO · Pairwise coordinate optimization", formula: "αⱼ ← clip[ αⱼ − yⱼ(Eᵢ − Eⱼ)/η, L, H ]", body: "SMO optimises two Lagrange multipliers at a time. The pair update preserves the equality constraint, clips the second multiplier to its feasible interval, derives the first from the equality constraint, then updates the bias." },
   ];
 
-  return <div className="rbf-theory">
+  return <LocalizedContent><div className="rbf-theory">
     <div className="rbf-theory-intro"><span className="rbf-eyebrow">THE MATHEMATICS</span><h2>From similarity to a nonlinear decision boundary.</h2><p>RBF-SVM is a kernel support vector classifier. Its geometry is controlled by the kernel and its regularisation by the soft-margin penalty.</p></div>
     <div className="rbf-theory-grid">
       {sections.map((section) => <article className="rbf-theory-card" key={section.title}>
@@ -302,5 +304,5 @@ function Theory() {
       </article>)}
     </div>
     <div className="rbf-theory-note"><strong>Parameter intuition</strong><p><b>C</b> controls the cost of violations. <b>Gamma</b> controls the spatial reach of each RBF similarity. A high gamma can produce very local, wiggly boundaries; a low gamma produces smoother, broader regions. Neither parameter has a universally optimal value — use held-out validation data to tune them.</p></div>
-  </div>;
+  </div></LocalizedContent>;
 }

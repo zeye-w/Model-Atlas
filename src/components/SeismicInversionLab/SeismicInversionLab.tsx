@@ -34,11 +34,11 @@ function Metric({ label, value, hint }: { label: string; value: string; hint: st
 function VelocityMap({ title, subtitle, values, snapshot }: {
   title: string; subtitle: string; values: number[]; snapshot: SeismicSnapshot;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const n = snapshot.gridSize, cellW = 320 / n, cellH = 210 / n;
   return <figure className="siv-map-card">
     <figcaption><strong>{title}</strong><span>{subtitle}</span></figcaption>
-    <svg viewBox="0 0 320 232" role="img" aria-label={title + " velocity model"}>
+    <svg viewBox="0 0 320 232" role="img" aria-label={title + (language === "zh" ? "速度模型" : " velocity model")}>
       {values.map((value, i) => {
         const row = Math.floor(i / n), column = i % n;
         return <rect key={i} x={column * cellW} y={row * cellH}
@@ -61,13 +61,13 @@ function VelocityMap({ title, subtitle, values, snapshot }: {
 function GatherMap({ title, subtitle, data, snapshot, scale }: {
   title: string; subtitle: string; data: number[]; snapshot: SeismicSnapshot; scale: number;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const width = 320, height = 180, nr = snapshot.receiverCount;
   const totalTimes = snapshot.times.length, rows = Math.min(150, totalTimes);
   const cellW = width / nr, cellH = height / rows;
   return <figure className="siv-gather-card">
     <figcaption><strong>{title}</strong><span>{subtitle}</span></figcaption>
-    <svg viewBox={"0 0 " + width + " " + (height + 18)} role="img" aria-label={title + " shot gather"}>
+    <svg viewBox={"0 0 " + width + " " + (height + 18)} role="img" aria-label={title + (language === "zh" ? "炮集" : " shot gather")}>
       {Array.from({ length: rows }, (_, row) => {
         const timeIndex = Math.round(row * (totalTimes - 1) / Math.max(1, rows - 1));
         return Array.from({ length: nr }, (_, receiver) => {
@@ -85,7 +85,7 @@ function GatherMap({ title, subtitle, data, snapshot, scale }: {
 }
 
 function MisfitHistory({ snapshot }: { snapshot: SeismicSnapshot }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const history = snapshot.history, width = 640, height = 128;
   const max = Math.max(...history.map((p) => p.misfit), 1e-10);
   const min = Math.max(1e-10, Math.min(...history.map((p) => p.misfit)) * .7);
@@ -93,8 +93,8 @@ function MisfitHistory({ snapshot }: { snapshot: SeismicSnapshot }) {
   const y = (v: number) => 103 - (Math.log10(Math.max(v, 1e-10)) - Math.log10(min))
     / Math.max(.1, Math.log10(max) - Math.log10(min)) * 82;
   return <section className="siv-panel">
-    <div className="siv-panel-heading"><div><h3>{t("seismicConvergence")}</h3><p>{t("seismicConvergenceDescription")}</p></div><span>Iteration {snapshot.iteration}/{snapshot.maxIterations}</span></div>
-    <svg className="siv-history-chart" viewBox={"0 0 " + width + " " + height} role="img" aria-label="Inversion data misfit history">
+    <div className="siv-panel-heading"><div><h3>{t("seismicConvergence")}</h3><p>{t("seismicConvergenceDescription")}</p></div><span>{language === "zh" ? "迭代" : "Iteration"} {snapshot.iteration}/{snapshot.maxIterations}</span></div>
+    <svg className="siv-history-chart" viewBox={"0 0 " + width + " " + height} role="img" aria-label={language === "zh" ? "反演数据失配历史" : "Inversion data misfit history"}>
       {[0, 1, 2, 3].map((i) => {
         const yy = 16 + i * 27;
         return <line key={i} x1="12" x2="628" y1={yy} y2={yy}/>;
@@ -108,7 +108,7 @@ function MisfitHistory({ snapshot }: { snapshot: SeismicSnapshot }) {
 }
 
 export function SeismicInversionLab() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [preset, setPreset] = useState<VelocityPreset>("layered-lens");
   const [shotIndex, setShotIndex] = useState(0);
   const sessionRef = useRef<SeismicInversionSession | null>(null);
@@ -177,7 +177,7 @@ export function SeismicInversionLab() {
     </div>
 
     <section className="siv-panel">
-      <div className="siv-panel-heading"><div><h3>{t("seismicModelsTitle")}</h3><p>{t("seismicModelsDescription")}</p></div><span>{snapshot.gridSize} × {snapshot.gridSize} grid</span></div>
+      <div className="siv-panel-heading"><div><h3>{t("seismicModelsTitle")}</h3><p>{t("seismicModelsDescription")}</p></div><span>{snapshot.gridSize} × {snapshot.gridSize} {language === "zh" ? "网格" : "grid"}</span></div>
       <div className="siv-model-grid">
         <VelocityMap title={t("seismicTrueModel")} subtitle={t("seismicTrueModelSub")} values={snapshot.trueVelocity} snapshot={snapshot}/>
         <VelocityMap title={t("seismicInitialModel")} subtitle={t("seismicInitialModelSub")} values={snapshot.initialVelocity} snapshot={snapshot}/>

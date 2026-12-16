@@ -1,3 +1,4 @@
+import { LocalizedContent } from "@/lib/localized-content";
 import { useEffect, useState } from "react";
 import { conv1d, convolutionWindow, pool, relu } from "@/lib/cnn/ops";
 import { Plot, NumberField } from "./widgets";
@@ -42,7 +43,7 @@ export function Explorer({ exportJson }: { exportJson: (value: object) => void }
     setPosition(next);
   }
 
-  return <div className="cnn-grid" id="cnn-explorer">
+  return <LocalizedContent><div className="cnn-grid" id="cnn-explorer">
     <section className="cnn-card">
       <h2>Signal &amp; geometry</h2>
       <label>Input signal<select value={preset} onChange={e => { setPreset(+e.target.value); move(0); }}>{presets.map((name, i) => <option key={name} value={i}>{name}</option>)}</select></label>
@@ -79,5 +80,5 @@ export function Explorer({ exportJson }: { exportJson: (value: object) => void }
       {([["Conv1D", convolved], ["ReLU", activated], [average ? "AveragePool1D" : "MaxPool1D", pooled]] as const).map(([name, rows]) =>
         <Plot key={name} title={name + " · " + rows.length + " × " + rows[0].length} rows={rows}/>)}
     </section>
-  </div>;
+  </div></LocalizedContent>;
 }

@@ -1,3 +1,4 @@
+import { LocalizedContent } from "@/lib/localized-content";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { classes, dataset, evaluate, forward } from "@/lib/cnn/training";
 import type { RunnerEvent } from "@/lib/cnn/controller";
@@ -8,7 +9,7 @@ import { NumberField, Plot } from "./widgets";
 const percent = (value: number) => (value * 100).toFixed(1) + "%";
 
 function Metrics({ title, result }: { title: string; result: ReturnType<typeof evaluate> }) {
-  return <div>
+  return <LocalizedContent><div>
     <h3>{title}</h3>
     <p>Loss {result.loss.toFixed(4)} · Accuracy {percent(result.accuracy)}</p>
     <div className="cnn-table"><table><caption>Confusion matrix · actual rows, predicted columns</caption>
@@ -19,7 +20,7 @@ function Metrics({ title, result }: { title: string; result: ReturnType<typeof e
       <tbody>{result.scores.map((score, c) => <tr key={classes[c]}><th scope="row">{classes[c].split(" ")[0]}</th>
         <td>{percent(score.precision)}</td><td>{percent(score.recall)}</td><td>{percent(score.f1)}</td></tr>)}</tbody>
     </table></div>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 export function Training({ exportJson, active }: { exportJson: (value: object) => void; active: boolean }) {
@@ -87,7 +88,7 @@ export function Training({ exportJson, active }: { exportJson: (value: object) =
 
   const locked = running || epoch > 0 || offset > 0 || tested;
   const filter = Math.min(selected, model[layer].weights.length - 1);
-  return <div className="cnn-grid" id="cnn-training">
+  return <LocalizedContent><div className="cnn-grid" id="cnn-training">
     <section className="cnn-card">
       <h2>Training controls</h2>
       <div className="cnn-fields"><NumberField label="Learning rate" min={.001} max={.2} step={.001} value={rate} change={setRate} disabled={locked}/>
@@ -143,5 +144,5 @@ export function Training({ exportJson, active }: { exportJson: (value: object) =
         </table></div>
       </> : <p>Run training to inspect a measured SGD update.</p>}
     </section>
-  </div>;
+  </div></LocalizedContent>;
 }

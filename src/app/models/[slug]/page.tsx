@@ -1,3 +1,4 @@
+import { LocalizedContent } from "@/lib/localized-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,7 +29,7 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
   const model = getModel(slug);
   if (!model) notFound();
   const live = model.executionMode === "live-training" || model.executionMode === "live-computation";
-  return <div className="page-wrap">
+  return <LocalizedContent><div className="page-wrap">
     <div className="detail-topline"><Link href="/models" className="back-link"><ArrowLeft size={15}/> Model library</Link><ModeBadge mode={model.executionMode}/></div>
     <header id="overview" className="detail-header">
       <div>
@@ -91,5 +92,5 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
         </section>
       </div>
     </div>
-  </div>;
+  </div></LocalizedContent>;
 }

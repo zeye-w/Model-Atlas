@@ -1,5 +1,7 @@
 "use client";
 
+import { LocalizedContent } from "@/lib/localized-content";
+
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { accuracy, makeClassData, type DatasetKind } from "@/lib/classify/data";
@@ -44,7 +46,7 @@ export function DecisionTreeLab() {
     return () => window.clearTimeout(t);
   }, [playing, s, total]);
 
-  return <div className="cls-lab">
+  return <LocalizedContent><div className="cls-lab">
     <section className="cls-main lab-panel">
       <div className="lab-panel-heading reg-heading">
         <div><h2>Regions after {s} split{s === 1 ? "" : "s"}</h2><p className="lab-panel-subtitle">Shade = majority class of each leaf, stronger when the leaf is purer</p></div>
@@ -85,7 +87,7 @@ export function DecisionTreeLab() {
       </section>
       <DataControls kind={kind} setKind={(k) => { setKind(k); reset(); }} seed={seed} setSeed={(n) => { setSeed(n); reset(); }} noise={noise} setNoise={(n) => { setNoise(n); reset(); }}/>
     </aside>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function splitNote(node: TreeNode, tree: GrownTree, criterion: Criterion) {
@@ -105,19 +107,19 @@ function TreePlane({ tree, steps, current, data }: { tree: GrownTree; steps: num
     const [x1, y1] = toScreen(FRAME, a), [x2, y2] = toScreen(FRAME, c);
     return { x1, y1, x2, y2 };
   };
-  return <svg className="cls-plot" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`Feature plane divided into ${leaves.length} regions by ${steps} splits`}>
+  return <LocalizedContent><svg className="cls-plot" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`Feature plane divided into ${leaves.length} regions by ${steps} splits`}>
     <Axes frame={FRAME}/>
     {leaves.map((n) => { const purity = n.indices.length ? Math.max(...n.counts) / n.indices.length : 0; return <rect key={n.id} {...box(n.bounds)} fill={CLASS_COLORS[n.label]} fillOpacity={.06 + .26 * purity} className="cls-region"/>; })}
     {applied.map((n) => <line key={n.id} {...line(n)} className={n === current ? "cls-split is-current" : "cls-split"}/>)}
     {current && <rect {...box(current.bounds)} className="cls-node-outline"/>}
     <Points frame={FRAME} train={data.train} test={data.test} dim={current ? (i) => !current.indices.includes(i) : undefined}/>
-  </svg>;
+  </svg></LocalizedContent>;
 }
 
 function ScanCharts({ node }: { node: TreeNode }) {
   const sp = node.split!;
   const max = Math.max(...sp.scan.flat().map((p) => p.gain), 1e-9);
-  return <div className="cls-scans">
+  return <LocalizedContent><div className="cls-scans">
     {([0, 1] as const).map((f) => {
       const W = 420, H = 120, L = 8, R = 8, B = 20;
       const scan = sp.scan[f];
@@ -134,7 +136,7 @@ function ScanCharts({ node }: { node: TreeNode }) {
       </figure>;
     })}
     <p className="training-meta">Bar height: impurity decrease I(parent) − (n<sub>L</sub>/n)·I(left) − (n<sub>R</sub>/n)·I(right) for that threshold. Chosen: {FEATURE[sp.feature]} ≤ {fmt(sp.threshold)}, decrease {fmt(sp.gain, 3)}.</p>
-  </div>;
+  </div></LocalizedContent>;
 }
 
 function TreeList({ tree, steps, current }: { tree: GrownTree; steps: number; current: number | null }) {
@@ -148,7 +150,7 @@ function TreeList({ tree, steps, current }: { tree: GrownTree; steps: number; cu
     }
   };
   walk(0, "all points");
-  return <div className="cls-treelist" role="tree">
+  return <LocalizedContent><div className="cls-treelist" role="tree">
     {rows.map(({ node, rule }) => {
       const leaf = !isSplit(node, steps);
       return <div key={node.id} role="treeitem" aria-level={node.depth + 1} className={`cls-tnode${node.id === current ? " is-current" : ""}${current !== null && node.parent === current ? " is-child" : ""}`} style={{ paddingLeft: 8 + node.depth * 16 }}>
@@ -159,5 +161,5 @@ function TreeList({ tree, steps, current }: { tree: GrownTree; steps: number; cu
         <span className="cls-meta">{node.indices.length} · {fmt(node.impurity, 2)}{leaf ? <> · <b style={{ color: CLASS_COLORS[node.label] }}>{CLASS_NAMES[node.label]}</b></> : ""}</span>
       </div>;
     })}
-  </div>;
+  </div></LocalizedContent>;
 }

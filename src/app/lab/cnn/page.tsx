@@ -1,3 +1,4 @@
+import { LocalizedContent } from "@/lib/localized-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -13,9 +14,9 @@ export const metadata: Metadata = {
 };
 
 export default function CnnPage() {
-  return <div className="page-wrap">
+  return <LocalizedContent><div className="page-wrap">
     <div className="detail-topline"><Link href="/lab" className="back-link"><ArrowLeft size={15}/> Laboratory</Link><ModeBadge mode="live-training"/></div>
     <div className="page-intro"><h1>CNN laboratory</h1><p>Step through 1D cross-correlation, train a waveform classifier, and inspect the gradients behind each update.</p></div>
     <CnnLab theoryFormulas={cnnLessons.map((lesson) => <Formula key={lesson.title} className="cnn-formula" latex={lesson.latex} label={lesson.title}/>)}/>
-  </div>;
+  </div></LocalizedContent>;
 }

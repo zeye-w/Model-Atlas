@@ -1,3 +1,4 @@
+import { LocalizedContent } from "@/lib/localized-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function RbfSvmPage() {
-  return <div className="page-wrap">
+  return <LocalizedContent><div className="page-wrap">
     <div className="detail-topline"><Link href="/lab" className="back-link"><ArrowLeft size={15}/> Laboratory</Link><ModeBadge mode="live-training"/></div>
     <div className="page-intro">
       <h1>Draw a boundary through the kernel.</h1>
@@ -19,5 +20,5 @@ export default function RbfSvmPage() {
     </div>
     <RbfSvmLab/>
     <div className="quiet-note" style={{ marginTop: 16 }}><strong>What is real here.</strong> The browser computes the kernel matrix, optimises the dual variables with deterministic SMO updates, and evaluates the independent test split. The decision regions and margin contours are drawn from the resulting decision function — they are not pre-rendered illustrations.</div>
-  </div>;
+  </div></LocalizedContent>;
 }
