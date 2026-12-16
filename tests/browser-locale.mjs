@@ -12,7 +12,7 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
   await page.goto(base + "/lab/linear-regression");
-  const toggle = (name) => page.locator(".topbar").getByRole("button", { name, exact: true });
+  const toggle = (name) => page.locator(".language-switch:visible").getByRole("button", { name, exact: true });
   await toggle("中文").click();
   await page.waitForFunction(() => document.documentElement.lang === "zh-CN" && document.title === "线性回归实验室 | Model Atlas");
   await page.getByRole("button", { name: "单步执行", exact: true }).click();
