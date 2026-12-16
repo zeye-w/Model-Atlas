@@ -51,7 +51,7 @@ function TokenArcs({ tokens, weights, query, onSelect }: {
     <div className="alv-tokens" style={{ gridTemplateColumns: "repeat(" + tokens.length + ", minmax(0, 1fr))" }}>
       {tokens.map((token, index) => <button key={index} type="button" aria-pressed={index === query}
         className={index === query ? "is-query" : ""} onClick={() => onSelect(index)}>
-        <span>{token}</span><small>{weights[index].toFixed(2)}</small>
+        <span translate="no">{token}</span><small>{weights[index].toFixed(2)}</small>
       </button>)}
     </div>
   </div></LocalizedContent>;
@@ -64,9 +64,9 @@ function AttentionMatrix({ tokens, scores, weights, selectedQuery }: {
   selectedQuery: number;
 }) {
   return <LocalizedContent><div className="alv-matrix-wrap"><table className="alv-matrix">
-    <thead><tr><th>Q / K</th>{tokens.map((token, index) => <th key={index}>{index + 1}<small>{token}</small></th>)}</tr></thead>
+    <thead><tr><th>Q / K</th>{tokens.map((token, index) => <th key={index}>{index + 1}<small translate="no">{token}</small></th>)}</tr></thead>
     <tbody>{weights.map((row, i) => <tr key={i} className={i === selectedQuery ? "is-query" : ""}>
-      <th>{i + 1}<small>{tokens[i]}</small></th>
+      <th>{i + 1}<small translate="no">{tokens[i]}</small></th>
       {row.map((weight, j) => {
         const masked = !Number.isFinite(scores[i][j]);
         const alpha = Math.min(0.68, 0.07 + weight * 0.62);
@@ -88,7 +88,7 @@ function ScoreRows({ tokens, raw, scores, weights, query }: {
 }) {
   return <LocalizedContent><div className="alv-score-list">
     {tokens.map((token, index) => <div key={index}>
-      <span>{token} · {index + 1}</span>
+      <span><span translate="no">{token}</span> · {index + 1}</span>
       <strong>{Number.isFinite(scores[query][index]) ? scores[query][index].toFixed(3) : "Masked"}</strong>
       <small>{Number.isFinite(scores[query][index]) ? "raw " + raw[query][index].toFixed(3) + " · A " + weights[query][index].toFixed(3) : "causal mask"}</small>
     </div>)}
@@ -140,7 +140,7 @@ export function AttentionLiveStructure() {
         </button>)}
       </div>
       <TokenArcs tokens={tokens} weights={trace.A[selectedQuery]} query={selectedQuery} onSelect={setQuery}/>
-      <div className="alv-query-label">Query token · <strong>{tokens[selectedQuery]}</strong> · position {selectedQuery + 1}</div>
+      <div className="alv-query-label">Query token · <strong translate="no">{tokens[selectedQuery]}</strong> · position {selectedQuery + 1}</div>
 
       {phase === 0 && <div className="alv-vector-grid">
         <Vector label="Token + position embedding X" values={trace.X[selectedQuery]}/>
@@ -154,7 +154,7 @@ export function AttentionLiveStructure() {
         <Vector label="Weighted output O = A · V" values={output}/>
         <div className="alv-similarity"><h4>Output similarity to value vectors</h4>
           {trace.similarity[selectedQuery].map((value, index) => <div key={index}>
-            <span>{tokens[index]}</span><i><b style={{ width: Math.max(0, value) * 100 + "%" }}/></i><strong>{value.toFixed(2)}</strong>
+            <span translate="no">{tokens[index]}</span><i><b style={{ width: Math.max(0, value) * 100 + "%" }}/></i><strong>{value.toFixed(2)}</strong>
           </div>)}
         </div>
       </div>}
