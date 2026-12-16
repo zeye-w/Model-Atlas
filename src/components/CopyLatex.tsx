@@ -2,8 +2,11 @@
 
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 
 export function CopyLatex({ latex }: { latex: string }) {
+  const { language } = useLanguage();
+  const zh = language === "zh";
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   async function copy() {
     try {
@@ -14,8 +17,8 @@ export function CopyLatex({ latex }: { latex: string }) {
     }
     window.setTimeout(() => setState("idle"), 1600);
   }
-  return <button type="button" className="formula-copy" onClick={copy} title={latex} aria-label="Copy LaTeX source">
+  return <button type="button" className="formula-copy" onClick={copy} title={latex} aria-label={zh ? "复制 LaTeX 源码" : "Copy LaTeX source"}>
     {state === "copied" ? <Check size={13}/> : <Copy size={13}/>}
-    <span aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "LaTeX"}</span>
+    <span aria-live="polite">{state === "copied" ? (zh ? "已复制" : "Copied") : state === "failed" ? (zh ? "复制失败" : "Copy failed") : "LaTeX"}</span>
   </button>;
 }
