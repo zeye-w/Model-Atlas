@@ -1339,6 +1339,8 @@ function translateNode(node: ReactNode, language: Language): ReactNode {
   if (!isValidElement(node)) return node;
 
   const element = node as ReactElement<Record<string, unknown>>;
+  // Input tokens are data, not UI copy. Never translate their rendered values.
+  if (element.props.translate === "no") return element;
   const nextProps: Record<string, unknown> = { ...element.props };
   for (const [key, value] of Object.entries(element.props)) {
     if (key === "children") {
