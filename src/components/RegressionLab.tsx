@@ -1,6 +1,7 @@
 "use client";
 
 import { LocalizedContent } from "@/lib/localized-content";
+import { useLanguage } from "@/lib/i18n";
 
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Download, Pause, Play, RotateCcw, StepForward } from "lucide-react";
@@ -57,6 +58,7 @@ function LossPlot({ history }: { history: TrainingState[] }) {
 }
 
 export function RegressionLab() {
+  const { language } = useLanguage();
   const [seed, setSeed] = useState(42);
   const [noise, setNoise] = useState(.35);
   const [learningRate, setLearningRate] = useState(.09);
@@ -115,7 +117,7 @@ export function RegressionLab() {
         <label className="slider-field"><span className="slider-label">Data noise <output>{noise.toFixed(2)}</output></span><input type="range" min="0" max="0.8" step="0.05" value={noise} onChange={(e)=>{const v=Number(e.target.value);setNoise(v);reset(seed,v);}}/></label>
         <label className="input-field">Random seed <input className="field-control" type="number" min="0" max="999999" value={seed} onChange={(e)=>{const v=Math.min(999999,Math.max(0,Number(e.target.value)||0));setSeed(v);reset(v,noise);}}/></label>
         <div className="lab-controls"><button type="button" className="btn btn-primary" disabled={current.step>=LIMIT} onClick={()=>setPlaying((v)=>!v)}>{playing?<><Pause size={14}/> Pause</>:<><Play size={14}/> Train</>}</button><button type="button" className="btn" disabled={current.step>=LIMIT} onClick={singleStep}><StepForward size={14}/> One step</button><button type="button" className="btn wide" onClick={()=>reset()}><RotateCcw size={14}/> Reset parameters</button></div>
-        <div className="training-meta">Maximum: <code>{LIMIT} steps</code> · Dataset: <code>synthetic-linear-v1</code> · Seed: <code>{seed}</code></div>
+        <div className="training-meta">{language === "zh" ? "最大迭代步数：" : "Maximum: "}<code>{LIMIT}{language === "zh" ? "" : " steps"}</code> · {language === "zh" ? "数据集：" : "Dataset: "}<code>synthetic-linear-v1</code> · {language === "zh" ? "随机种子：" : "Seed: "}<code>{seed}</code></div>
       </section>
       <section className="lab-panel"><div className="lab-panel-heading"><h2>Mathematical inspector</h2><p className="lab-panel-subtitle">Mean squared error objective</p></div><div className="lab-math">ŷ = {current.w.toFixed(3)}x {current.b>=0?"+":"−"} {Math.abs(current.b).toFixed(3)}</div><div className="metric-row"><div className="metric"><strong>{current.loss.toFixed(3)}</strong><span>Loss (MSE)</span></div><div className="metric"><strong>{grad.w.toFixed(3)}</strong><span>∂L/∂w</span></div><div className="metric"><strong>{grad.b.toFixed(3)}</strong><span>∂L/∂b</span></div></div><p className="lab-math-small">Every step calculates predictions, MSE gradients and updated coefficients. The green dashed line is the known generating function, not an inferred result.</p></section>
       <section className="lab-panel"><div className="lab-panel-heading"><h2>Export experiment</h2><p className="lab-panel-subtitle">Reproducible record</p></div><div className="lab-note"><CheckCircle2 size={15} aria-hidden="true"/><span>Actual browser-side training — not a prerecorded animation. Saved JSON includes all observations, hyperparameters, full loss history and final gradients.</span></div><div className="export-buttons"><button type="button" className="btn" onClick={exportJson}><Download size={14}/> Export JSON</button><button type="button" className="btn" onClick={exportSvg}><Download size={14}/> Export SVG</button></div></section>
