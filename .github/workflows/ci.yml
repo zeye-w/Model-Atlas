@@ -43,6 +43,14 @@ jobs:
           curl -s http://localhost:4173/ | grep -q "$sha" || { echo "Build SHA $sha not found in page"; fail=1; }
           [ "$fail" = 0 ] || { cat preview.log; exit 1; }
 
+      - name: Browser locale acceptance
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          npm run start:vinext -- --port 4174 > locale-preview.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:4174/ && break; sleep 1; done
+          BASE_URL=http://localhost:4174 node tests/browser-locale.mjs
+
   # Cloudflare Workers Builds deploys main on its own. This job only confirms that
   # it actually happened, so a skipped deploy (like the CNN merge on 2026-11-06)
   # shows up as a failed check and an email instead of going unnoticed.
