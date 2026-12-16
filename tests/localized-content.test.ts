@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { localizedPageTitle } from "../src/lib/page-title";
 import testCase from "node:test";
 import { attentionPhaseText } from "../src/content/attention-phases";
 import { cnnLessons } from "../src/content/cnn-theory";
@@ -125,4 +126,14 @@ testCase("linear regression dynamic accessibility labels and iteration units are
   assert.equal(translateLabText("Scientific note.", "zh"), "科学说明：");
   assert.equal(translateLabText("Scatter plot of 42 synthetic observations and fitted line at step 1. Current weight 0.125, bias 0.250.", "zh"), "42 个合成观测样本与第 1 步拟合直线的散点图。当前权重 0.125，偏置 0.250。");
   assert.equal(translateLabText("Loss history with 2 recorded steps. Latest mean squared error 1.25000.", "zh"), "记录了 2 步的损失历史。最新均方误差 1.25000。");
+});
+
+testCase("browser titles follow locale for all models and labs", () => {
+  assert.equal(localizedPageTitle("/lab/linear-regression", "zh"), "线性回归实验室 | Model Atlas");
+  assert.equal(localizedPageTitle("/lab/linear-regression", "en"), "Linear Regression Lab | Model Atlas");
+  for (const model of models) {
+    assert.equal(localizedPageTitle("/models/" + model.slug, "zh"), model.chineseName + " | Model Atlas");
+    assert.equal(localizedPageTitle("/models/" + model.slug, "en"), model.name + " | Model Atlas");
+  }
+  assert.equal(localizedPageTitle("/missing", "zh"), undefined);
 });
