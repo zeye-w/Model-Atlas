@@ -110,7 +110,7 @@ function TokenArcs({ tokens, weights, query, onSelect, causal }: { tokens: strin
     <div className="att-tokens" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
       {tokens.map((t, i) => <button key={i} type="button" onClick={() => onSelect(i)} aria-pressed={i === query}
         className={`${i === query ? "is-query" : ""} ${causal && i > query ? "is-masked" : ""}`}>
-        <span>{t}</span>{weights && <small>{weights[i] < .005 ? "0" : fmt(weights[i])}</small>}
+        <span translate="no">{t}</span>{weights && <small>{weights[i] < .005 ? "0" : fmt(weights[i])}</small>}
       </button>)}
     </div>
   </div></LocalizedContent>;
@@ -124,9 +124,9 @@ function Heatmap({ title, rows, cols, data, highlightRow, split, square, probabi
   return <LocalizedContent><figure className={`att-heat${square ? " is-square" : ""}`}>
     <figcaption>{title}</figcaption>
     <div className="att-heat-scroll"><table>
-      <thead><tr><th/>{cols.map((c, j) => <th key={j} scope="col" className={split === j ? "split" : ""}>{c}</th>)}</tr></thead>
+      <thead><tr><th/>{cols.map((c, j) => <th key={j} scope="col" className={split === j ? "split" : ""} translate="no">{c}</th>)}</tr></thead>
       <tbody>{data.map((row, i) => <tr key={i} className={i === highlightRow ? "is-hl" : ""}>
-        <th scope="row">{rows[i]}</th>
+        <th scope="row" translate="no">{rows[i]}</th>
         {row.map((v, j) => {
           const masked = !Number.isFinite(v);
           const a = masked ? 0 : probability ? v : Math.abs(v) / max;
