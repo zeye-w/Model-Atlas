@@ -5,6 +5,7 @@ import { ArrowRight, FlaskConical } from "lucide-react";
 import { ModeBadge } from "@/components/ModelCard";
 import { labPages, plannedLabs } from "@/content/models";
 import { getLabTranslation, plannedLabNamesZh, useLanguage } from "@/lib/i18n";
+import { translateLabText } from "@/lib/localized-content";
 
 export function LabIndexPageContent() {
   const { language, t } = useLanguage();
@@ -24,11 +25,11 @@ export function LabIndexPageContent() {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}><span className="lab-icon"><FlaskConical size={19} strokeWidth={1.7}/></span><ModeBadge mode="live-computation"/></div>
         <h2>{language === "zh" ? "地震正演与速度反演" : "2D Seismic Modelling & Inversion"}</h2>
         <p>{language === "zh" ? "构建非均匀声学波场，检查多炮地震记录，并使用离散伴随状态梯度恢复地下速度模型。" : "Build heterogeneous acoustic wavefields, inspect multi-shot seismic gathers and recover a velocity model with a discrete adjoint-state gradient."}</p>
-        <div className="tag-row"><span className="tag">FDTD</span><span className="tag">Shot gathers</span><span className="tag">Adjoint inversion</span></div>
+        <div className="tag-row"><span className="tag">FDTD</span><span className="tag">{language === "zh" ? "炮集" : "Shot gathers"}</span><span className="tag">{language === "zh" ? "伴随状态反演" : "Adjoint inversion"}</span></div>
         <Link href="/lab/seismic-inversion" className="button-primary">{t("openLab")} {language === "zh" ? "地震反演实验室" : "seismic inversion lab"} <ArrowRight size={16}/></Link>
       </div>
       {plannedLabs.length > 0 && <div className="lab-list-card lab-roadmap"><h2>{t("comingNext")}</h2>
-        <ul>{plannedLabs.map((model) => <li key={model.slug}><strong>{language === "zh" ? (plannedLabNamesZh[model.slug] ?? model.chineseName) : model.name}</strong><span>{model.labPlan}</span></li>)}</ul>
+        <ul>{plannedLabs.map((model) => <li key={model.slug}><strong>{language === "zh" ? (plannedLabNamesZh[model.slug] ?? model.chineseName) : model.name}</strong><span>{translateLabText(model.labPlan ?? "", language)}</span></li>)}</ul>
       </div>}
     </div>
   </div>;
