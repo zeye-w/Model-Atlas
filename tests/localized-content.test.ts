@@ -101,3 +101,19 @@ testCase("cached translations still respect the active language", () => {
   assert.equal(translateLabText("Training controls", "zh"), "训练控制");
   assert.equal(translateLabText("Training controls", "en"), "Training controls");
 });
+
+
+testCase("remaining classifier labels and live diagnostics are translated", () => {
+  const cases: [string, string][] = [
+    ["Three Gaussian clusters that partly overlap.", "三个部分重叠的高斯数据簇。"],
+    ["Opposite quadrants share a class: no single split separates them.", "相对的象限属于同一类别：单次划分无法分离两个类别。"],
+    ["Weak tree 3", "弱学习树 3"],
+    ["1,024 parameters", "1,024 个参数"],
+    ["256 SGD updates.", "256 次 SGD 更新。"],
+    ["12 points left out of this tree (out-of-bag)", "12 个袋外样本"],
+  ];
+  for (const [source, target] of cases) {
+    assert.equal(translateLabText(source, "zh"), target);
+    assert.equal(translateLabText(source, "en"), source);
+  }
+});
