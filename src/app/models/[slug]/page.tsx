@@ -86,7 +86,7 @@ export default async function ModelDetailPage({ params }: { params: Promise<{ sl
         </section>
         <section id="research" className="detail-panel">
           <h2>Further reading</h2>
-          <a className="paper-link" href={model.paper.url} target="_blank" rel="noreferrer"><ExternalLink size={15}/><span><span>{model.paper.name}</span><small>{model.paper.year} · <LocalizedText value="External source"/></small></span></a>
+          <a className="paper-link" href={model.paper.url} target="_blank" rel="noreferrer"><ExternalLink size={15}/><span><span translate="no">{model.paper.name}</span><small>{model.paper.year} · <LocalizedText value="External source"/></small></span></a>
           <h3 style={{marginTop:24}}>Connected models</h3>
           <div className="related-list">{model.related.map((id)=>{const related=getModel(id);return related?<Link key={id} href={"/models/"+id}><LocalizedText value={related.name} zh={related.chineseName}/> <ArrowUpRight size={13}/></Link>:null;})}</div>
         </section>
