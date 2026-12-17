@@ -1246,6 +1246,14 @@ export const localizedTextZh: Record<string, string> = {
   "Pred": "预测类别",
   "/n)·I(right) for that threshold. Chosen:": "/n)·I(right) 对应的阈值。当前选择：",
 
+  "PINN field RMSE": "PINN 场 RMSE",
+  "against analytic solution": "相对于解析解",
+  ": the fitted curve": "：拟合曲线",
+  "Lowest test error at": "最低测试误差出现在",
+  "Held-out sample": "留出测试样本",
+  "Low-frequency waveform": "低频波形",
+  "High-frequency waveform": "高频波形",
+  ". For scale, u″ and ku each swing through about ±400 here, so the residual is the small difference left when they nearly cancel. Between widely spaced collocation points the residual is unconstrained — try M = 8.": "。作为量级参考，这里的 u″ 和 ku 各自在约 ±400 范围内变化，因此残差是两者接近抵消后留下的微小差值。配置点间距较大时，中间区域的残差不受约束——可以尝试将 M 调整为 8。",
 };
 
 const localizedProps = new Set([
