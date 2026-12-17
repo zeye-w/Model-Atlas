@@ -53,11 +53,14 @@ try {
     const criticalCopy = {
       "/lab/knn": ["KNN 没有显式训练步骤", "KNN has no training step:"],
       "/lab/mlp": ["每个数值、梯度和参数更新都由浏览器中的实际代码计算", "Every value, gradient and update is computed in your browser"],
+      "/lab/decision-tree": ["节点 #6（17 个样本）在两个特征上的所有候选阈值", "Every threshold on both features for node #6"],
       "/lab/cnn": ["有效卷积核宽度", "Effective kernel width"],
       "/lab/attention": ["本页所有矩阵均根据你输入的句子在浏览器中实时计算", "Every matrix on this page is computed in your browser"],
       "/lab/pinn": ["PINN 的物理方程残差", "Physics residual of the PINN"],
       "/lab/rbf-svm": ["彩色区域由训练完成的决策函数计算得到", "The coloured field is computed from the trained decision function"],
+      "/lab/regression": ["第 120 轮：决策树拟合当前残差", "Round 120: tree fits the residuals"],
       "/models/diffusion": ["在时间步 t，干净数据与高斯噪声按一定比例混合", "Clean data mixes with Gaussian noise at step t"],
+      "/models/linear-regression": ["运行真实方程，而不只是观看动画", "Run the equation, not just the animation"],
     }[path];
     if (criticalCopy) {
       const body = await page.locator("main").innerText();
