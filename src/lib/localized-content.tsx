@@ -1236,7 +1236,6 @@ export const localizedTextZh: Record<string, string> = {
   "Round 120: tree fits the residuals; added with step ν = 0.1.": "第 120 轮：决策树拟合当前残差，并以步长 ν = 0.1 加入集成模型。",
   "Each at its current settings · predicting the mean gives test RMSE": "各算法均采用当前参数设置 · 直接预测均值时的测试集 RMSE 为",
   "The coloured field is computed from the trained decision function.": "彩色区域由训练完成的决策函数计算得到。",
-  "Attention is all you need": "Attention Is All You Need",
   "Conv1D K5 + ReLU · 4 × 60": "一维卷积 K5 + ReLU · 4 × 60",
   "MaxPool K2 S2 · 4 × 30": "最大池化 K2 S2 · 4 × 30",
   "Conv1D K3 + ReLU · 8 × 28": "一维卷积 K3 + ReLU · 8 × 28",
