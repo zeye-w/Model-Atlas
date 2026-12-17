@@ -51,21 +51,39 @@ try {
     });
 
     const criticalCopy = {
-      "/lab/knn": ["KNN 没有显式训练步骤", "KNN has no training step:"],
-      "/lab/mlp": ["所有数值、梯度和参数更新均由浏览器中的实际代码计算", "Every value, gradient and update is computed in your browser"],
-      "/lab/decision-tree": ["节点 #6（17 个样本）在两个特征上的所有候选阈值", "Every threshold on both features for node #6"],
-      "/lab/cnn": ["有效卷积核宽度", "Effective kernel width"],
-      "/lab/attention": ["本页所有矩阵均根据你输入的句子在浏览器中实时计算", "Every matrix on this page is computed in your browser"],
-      "/lab/pinn": ["PINN 的物理方程残差", "Physics residual of the PINN"],
-      "/lab/rbf-svm": ["彩色区域由训练完成的决策函数计算得到", "The coloured field is computed from the trained decision function"],
-      "/lab/regression": ["第 120 轮：决策树拟合当前残差", "Round 120: tree fits the residuals"],
-      "/models/diffusion": ["在时间步 t，干净数据与高斯噪声按一定比例混合", "Clean data mixes with Gaussian noise at step t"],
-      "/models/linear-regression": ["运行真实方程，而不只是观看动画", "Run the equation, not just the animation"],
+      "/lab/knn": [
+        ["KNN 没有显式训练步骤", "KNN has no training step:"],
+        ["所有距离、投票结果和着色决策区域均由浏览器实时计算", "Every distance, vote and coloured region is computed"],
+      ],
+      "/lab/mlp": [["所有数值、梯度和参数更新均由浏览器中的实际代码计算", "Every value, gradient and update is computed in your browser"]],
+      "/lab/decision-tree": [
+        ["节点 #6（17 个样本）在两个特征上的所有候选阈值", "Every threshold on both features for node #6"],
+        ["决策树由本网站在浏览器中运行的 CART 实现生成", "The tree is grown in your browser by this site"],
+      ],
+      "/lab/linear-regression": [["本教学实验使用单特征合成数据集和全批量梯度下降", "this educational experiment uses a synthetic one-feature dataset"]],
+      "/lab/cnn": [["有效卷积核宽度", "Effective kernel width"]],
+      "/lab/attention": [["本页所有矩阵均根据你输入的句子在浏览器中实时计算", "Every matrix on this page is computed in your browser"]],
+      "/lab/pinn": [
+        ["PINN 的物理方程残差", "Physics residual of the PINN"],
+        ["声学示例采用均匀常速度介质、Ricker 子波震源和二次海绵吸收层", "The acoustic example uses a homogeneous constant-velocity medium"],
+      ],
+      "/lab/rbf-svm": [
+        ["彩色区域由训练完成的决策函数计算得到", "The coloured field is computed from the trained decision function"],
+        ["浏览器会计算核矩阵", "The browser computes the kernel matrix"],
+      ],
+      "/lab/regression": [
+        ["第 120 轮：决策树拟合当前残差", "Round 120: tree fits the residuals"],
+        ["五种算法均由本网站代码实现", "All five algorithms are implemented in this site"],
+      ],
+      "/models/diffusion": [["在时间步 t，干净数据与高斯噪声按一定比例混合", "Clean data mixes with Gaussian noise at step t"]],
+      "/models/linear-regression": [["运行真实方程，而不只是观看动画", "Run the equation, not just the animation"]],
     }[path];
     if (criticalCopy) {
       const body = await page.locator("main").innerText();
-      assert.ok(body.includes(criticalCopy[0]), path + " should render its verified Chinese copy");
-      assert.ok(!body.includes(criticalCopy[1]), path + " still renders a known English source string");
+      for (const [chinese, english] of criticalCopy) {
+        assert.ok(body.includes(chinese), path + " should render its verified Chinese copy: " + chinese);
+        assert.ok(!body.includes(english), path + " still renders a known English source string: " + english);
+      }
     }
     console.log(JSON.stringify({ path, title: await page.title(), heading, untranslatedCandidates: candidates }));
     await toggle("EN").click();
