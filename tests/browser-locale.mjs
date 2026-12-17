@@ -36,7 +36,8 @@ try {
     await page.locator("main h1").first().waitFor({ state: "attached" });
     const heading = await page.locator("main h1").first().textContent();
     // Diagnostic only: acronyms, research titles and user data can be legitimate English.
-    // English sentences in the attention lab are deliberate example inputs, not untranslated UI copy.\n    const candidates = await page.locator("main").evaluate(main => {
+    // English sentences in the attention lab are deliberate example inputs, not untranslated UI copy.
+    const candidates = await page.locator("main").evaluate(main => {
       const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
       const result = new Set();
       let node;
