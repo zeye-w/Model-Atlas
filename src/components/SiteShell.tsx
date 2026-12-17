@@ -6,6 +6,7 @@ import { ArrowUpRight, Atom, BookOpenText, Boxes, Compass, FlaskConical, GitComp
 import { useEffect, useState } from "react";
 import { buildCommitUrl, buildSha } from "@/lib/build-info";
 import { useLanguage, type TranslationKey } from "@/lib/i18n";
+import { localizedPageTitle } from "@/lib/page-title";
 
 const navigation: { href: string; label: TranslationKey; icon: typeof Compass }[] = [
   { href: "/", label: "overview", icon: Compass },
@@ -27,7 +28,7 @@ function LanguageToggle({ compact = false }: { compact?: boolean }) {
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return <>
     <Link className="brand" href="/" onClick={onNavigate} aria-label={t("homeLink")}>
       <span className="brand-emblem"><Waypoints size={17} strokeWidth={1.8} /></span>
@@ -45,7 +46,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <div className="sidebar-footer">
       <p>{t("sidebarDescription")}</p>
       <a className="sidebar-link" href="https://github.com/zeye-w/Model-Atlas" target="_blank" rel="noreferrer"><Github size={15}/> {t("viewGithub")} <ArrowUpRight size={13}/></a>
-      <div className="sidebar-note"><span className="status-pulse"/><span>{t("version")} 0.1 · <a className="build-sha" href={buildCommitUrl} target="_blank" rel="noreferrer" title="Commit this build was made from"><code>{buildSha}</code></a></span></div>
+      <div className="sidebar-note"><span className="status-pulse"/><span>{t("version")} 0.1 · <a className="build-sha" href={buildCommitUrl} target="_blank" rel="noreferrer" title={language === "zh" ? "当前构建对应的 Git 提交" : "Commit this build was made from"}><code>{buildSha}</code></a></span></div>
       <LanguageToggle/>
     </div>
   </>;
@@ -54,7 +55,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  useEffect(() => {
+    const title = localizedPageTitle(pathname, language);
+    if (!title) return;
+    const syncTitle = () => { if (document.title !== title) document.title = title; };
+    syncTitle();
+    // Next/Vinext may update metadata after a route transition.
+    const observer = new MutationObserver(syncTitle);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [pathname, language]);
 
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 

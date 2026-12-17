@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     name: Typecheck, test, build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +42,14 @@ jobs:
           done
           curl -s http://localhost:4173/ | grep -q "$sha" || { echo "Build SHA $sha not found in page"; fail=1; }
           [ "$fail" = 0 ] || { cat preview.log; exit 1; }
+
+      - name: Browser locale acceptance
+        run: |
+          npm install --prefix "$RUNNER_TEMP/locale-browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/locale-browser/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p tests/node_modules
+          ln -s "$RUNNER_TEMP/locale-browser/node_modules/playwright" tests/node_modules/playwright
+          BASE_URL=http://localhost:4173 node tests/browser-locale.mjs
 
   # Cloudflare Workers Builds deploys main on its own. This job only confirms that
   # it actually happened, so a skipped deploy (like the CNN merge on 2026-11-06)

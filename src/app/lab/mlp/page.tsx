@@ -1,4 +1,4 @@
-import { LocalizedContent } from "@/lib/localized-content";
+import { LocalizedContent, LocalizedText } from "@/lib/localized-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -22,6 +22,6 @@ export default function MlpPage() {
       phaseFormulas={Object.fromEntries(Object.entries(mlpPhaseText).map(([key, t]) => [key, <Formula key={key} className="mlp-formula" latex={t.latex} label={key}/>]))}
       phaseSummaries={Object.fromEntries(Object.entries(mlpPhaseText).map(([key, t]) => [key, t.summary]))}
     />
-    <div className="quiet-note" style={{ marginTop: 16 }}><strong>What is real here.</strong> Every value, gradient and update is computed in your browser by the same code that the tests check against finite differences. Only the timing and the moving dashes are illustration.</div>
+    <div className="quiet-note" style={{ marginTop: 16 }}><strong><LocalizedText value="What is real here." zh="这里哪些内容是真实计算的。"/></strong> <LocalizedText value="Every value, gradient and update is computed in your browser by the same code that the tests check against finite differences. Only the timing and the moving dashes are illustration." zh="所有数值、梯度和参数更新均由浏览器中的实际代码计算，并通过有限差分测试进行校验。只有动画时序和移动虚线用于视觉示意。"/></div>
   </div></LocalizedContent>;
 }
