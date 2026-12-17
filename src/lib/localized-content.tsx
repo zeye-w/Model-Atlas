@@ -1244,6 +1244,8 @@ export const localizedTextZh: Record<string, string> = {
   "Position": "当前位置",
   "Actual": "实际类别",
   "Pred": "预测类别",
+  "/n)·I(right) for that threshold. Chosen:": "/n)·I(right) 对应的阈值。当前选择：",
+
 };
 
 const localizedProps = new Set([
