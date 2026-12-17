@@ -52,7 +52,7 @@ try {
 
     const criticalCopy = {
       "/lab/knn": ["KNN 没有显式训练步骤", "KNN has no training step:"],
-      "/lab/mlp": ["每个数值、梯度和参数更新都由浏览器中的实际代码计算", "Every value, gradient and update is computed in your browser"],
+      "/lab/mlp": ["所有数值、梯度和参数更新均由浏览器中的实际代码计算", "Every value, gradient and update is computed in your browser"],
       "/lab/decision-tree": ["节点 #6（17 个样本）在两个特征上的所有候选阈值", "Every threshold on both features for node #6"],
       "/lab/cnn": ["有效卷积核宽度", "Effective kernel width"],
       "/lab/attention": ["本页所有矩阵均根据你输入的句子在浏览器中实时计算", "Every matrix on this page is computed in your browser"],
