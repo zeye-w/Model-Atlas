@@ -36,7 +36,7 @@ try {
     await page.locator("main h1").first().waitFor({ state: "attached" });
     const heading = await page.locator("main h1").first().textContent();
     // Diagnostic only: acronyms, research titles and user data can be legitimate English.
-    const candidates = await page.locator("main").evaluate(main => {
+    // English sentences in the attention lab are deliberate example inputs, not untranslated UI copy.\n    const candidates = await page.locator("main").evaluate(main => {
       const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
       const result = new Set();
       let node;
@@ -66,6 +66,9 @@ try {
       "/lab/pinn": [
         ["PINN 的物理方程残差", "Physics residual of the PINN"],
         ["声学示例采用均匀常速度介质、Ricker 子波震源和二次海绵吸收层", "The acoustic example uses a homogeneous constant-velocity medium"],
+        ["PINN 场 RMSE", "PINN field RMSE"],
+        ["相对于解析解", "against analytic solution"],
+        ["。作为量级参考，这里的 u″ 和 ku 各自在约 ±400 范围内变化", "For scale, u″ and ku each swing through about ±400 here"],
       ],
       "/lab/rbf-svm": [
         ["彩色区域由训练完成的决策函数计算得到", "The coloured field is computed from the trained decision function"],
@@ -74,8 +77,15 @@ try {
       "/lab/regression": [
         ["第 120 轮：决策树拟合当前残差", "Round 120: tree fits the residuals"],
         ["五种算法均由本网站代码实现", "All five algorithms are implemented in this site"],
+        ["：拟合曲线", ": the fitted curve"],
+        ["最低测试误差出现在", "Lowest test error at"],
       ],
       "/models/diffusion": [["在时间步 t，干净数据与高斯噪声按一定比例混合", "Clean data mixes with Gaussian noise at step t"]],
+      "/models/cnn": [
+        ["留出测试样本", "Held-out sample"],
+        ["低频波形", "Low-frequency waveform"],
+        ["高频波形", "High-frequency waveform"],
+      ],
       "/models/linear-regression": [["运行真实方程，而不只是观看动画", "Run the equation, not just the animation"]],
     }[path];
     if (criticalCopy) {
