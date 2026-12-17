@@ -1361,6 +1361,11 @@ function translateNode(node: ReactNode, language: Language): ReactNode {
  * Translate static and state-derived text in a rendered React subtree without
  * changing numerical values, model identifiers, formulas, or execution logic.
  */
+export function LocalizedText({ value, zh }: { value: string; zh?: string }) {
+  const { language } = useLanguage();
+  return <>{language === "zh" ? (zh ?? translateString(value, language)) : value}</>;
+}
+
 export function LocalizedContent({ children }: { children: ReactNode }) {
   const { language } = useLanguage();
   return <>{translateNode(children, language)}</>;
