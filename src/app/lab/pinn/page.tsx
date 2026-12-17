@@ -1,4 +1,4 @@
-import { LocalizedContent } from "@/lib/localized-content";
+import { LocalizedContent, LocalizedText } from "@/lib/localized-content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -30,6 +30,6 @@ export default function PinnPage() {
     <PinnFieldLab/>
     <div className="page-intro" style={{ marginTop: 36 }}><h2>1D damped oscillator · extrapolation and inverse problem</h2><p>Compare a data-only network with a physics-informed network, then recover an unknown damping coefficient from observations.</p></div>
     <PinnLab formulas={formulas}/>
-    <div className="quiet-note" style={{ marginTop: 16 }}><strong>Numerical scope.</strong> The acoustic example uses a homogeneous constant-velocity medium, a Ricker source and a quadratic sponge layer; its independent reference is a second-order finite-difference simulation, not a field dataset. The Poisson and oscillator experiments remain available below. Derivative propagation and parameter gradients are hand-coded and checked against finite differences. These examples demonstrate PINN mechanics, not a production seismic solver.</div>
+    <div className="quiet-note" style={{ marginTop: 16 }}><strong><LocalizedText value="Numerical scope." zh="数值实验范围："/></strong> <LocalizedText value="The acoustic example uses a homogeneous constant-velocity medium, a Ricker source and a quadratic sponge layer; its independent reference is a second-order finite-difference simulation, not a field dataset. The Poisson and oscillator experiments remain available below. Derivative propagation and parameter gradients are hand-coded and checked against finite differences. These examples demonstrate PINN mechanics, not a production seismic solver." zh="声学示例采用均匀常速度介质、Ricker 子波震源和二次海绵吸收层；独立参考解由二阶有限差分模拟生成，并非野外实测数据。下方还提供 Poisson 方程和振子反问题实验。导数传播与参数梯度采用手工实现，并通过有限差分进行核验。这些示例用于展示 PINN 的基本机制，并非生产级地震数值求解器。"/></div>
   </div></LocalizedContent>;
 }
